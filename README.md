@@ -1,70 +1,70 @@
 # hərşeyburada
 
-Azərbaycan dilində e-ticarət saytı. React, Vite və Tailwind CSS ilə yazılıb. Dizayn Pinterest-in masonry axını ilə redaksiya üslublu (Everlane tipli) landing şablonunu birləşdirir. Əsas brend rəngi narıncıdır: `#FF7518`.
+An Azerbaijani e-commerce storefront built with React, Vite and Tailwind CSS. The design combines a Pinterest-style masonry product feed with an editorial landing page (Everlane-style). The primary brand color is orange: `#FF7518`.
 
-## Texnologiyalar
+## Tech stack
 
 - React 18, React Router 6
 - Vite 5, Tailwind CSS 3
 - Firebase (Auth, Firestore)
-- Swiper (hero slayder), react-hook-form, react-toastify, react-icons
-- EmailJS (əlaqə forması), Google Generative AI (çat bot)
+- Swiper (hero slider), react-hook-form, react-toastify, react-icons
+- EmailJS (contact form), Google Generative AI (chat bot)
 
-## İşə salmaq
+## Getting started
 
 ```bash
 npm install
-npm run dev       # inkişaf serveri
+npm run dev       # start the dev server
 npm run build     # production build (dist/)
-npm run preview   # build-i lokal yoxlamaq
-npm run lint      # ESLint
+npm run preview   # preview the production build locally
+npm run lint      # run ESLint
 ```
 
-## Səhifələr
+## Pages
 
-| Marşrut | Səhifə |
+| Route | Page |
 | --- | --- |
-| `/` | Ana səhifə |
-| `/products/:slug/:subcategorySlug?` | Kateqoriya və alt kateqoriya üzrə mağaza |
-| `/filter`, `/subcategories/:slug` | Filtr səhifəsi |
-| `/productdetails/:slug` | Məhsul detalı |
-| `/cartpage` | Səbət |
-| `/wishlist` | Sevimlilər |
-| `/login`, `/signup` | Giriş və qeydiyyat |
-| `/about`, `/contact` | Haqqımızda, əlaqə |
-| `/gizliliksiyaseti`, `/istifadesertleri` | Gizlilik siyasəti, istifadə şərtləri |
+| `/` | Home |
+| `/products/:slug/:subcategorySlug?` | Shop by category and subcategory |
+| `/filter`, `/subcategories/:slug` | Filter page |
+| `/productdetails/:slug` | Product detail |
+| `/cartpage` | Cart |
+| `/wishlist` | Wishlist |
+| `/login`, `/signup` | Log in and sign up |
+| `/about`, `/contact` | About, contact |
+| `/gizliliksiyaseti`, `/istifadesertleri` | Privacy policy, terms of use |
 
-## Dizayn
+## Design
 
-- **Header:** üstdə qara elan zolağı, solda naviqasiya, mərkəzdə loqo, sağda axtarış və ikonlar, altda kateqoriya sırası. Mobildə menyu düyməsi və aşağıda sabit naviqasiya zolağı var.
-- **Ana səhifə:** tam enli hero slayder, "Kateqoriyaya görə al" sırası, 3 böyük kafel, kateqoriya çipləri ilə masonry məhsul axını ("Hamısı", "Endirimlər", "Ən çox satılanlar" və kateqoriyalar), missiya banneri və xidmətlər.
-- **Mağaza səhifəsi:** vahid məhsul şəbəkəsi (mobildə 2, planşetdə 3, masaüstündə 4 sütun) və yan filtr paneli (kateqoriya, rəng, ölçü, qiymət).
-- **Rənglər:** brend rəngi `#FF7518`. Narıncı fonda tünd mətn (`stone-950`), ağ fonda narıncı mətn üçün daha tünd `#C2530A` istifadə olunur, kontrast üçün.
-- **Əlçatanlıq:** bütün interaktiv elementlərdə görünən klaviatura fokusu, ikon düymələrində `aria-label`, `prefers-reduced-motion` dəstəyi.
-- **Qaranlıq rejim:** header-dakı düymə ilə açılır (`dark:` sinifləri).
-- **Şrift:** Plus Jakarta Sans.
+- **Header:** black announcement bar on top, navigation on the left, centered logo, search and icons on the right, and a category row below. On mobile there is a menu button and a fixed bottom navigation bar.
+- **Home:** full-width hero slider, a "Shop by category" row, three large tiles, a masonry product feed with category chips (All, Sales, Best sellers and each category), a mission banner and a services section.
+- **Shop page:** a consistent product grid (2 columns on mobile, 3 on tablet, 4 on desktop) with a side filter panel (category, color, size, price).
+- **Colors:** brand color `#FF7518`. Orange backgrounds use dark text (`stone-950`) and orange text on white uses the darker `#C2530A`, for contrast.
+- **Accessibility:** visible keyboard focus on all interactive elements, `aria-label` on icon buttons, and `prefers-reduced-motion` support.
+- **Dark mode:** toggled from the header (uses `dark:` classes).
+- **Typography:** Plus Jakarta Sans.
 
-Paylaşılan stillər `src/assets/css/tailwind.css` faylındadır (`btn-brand`, `arrow-btn`, `no-scrollbar`). Rəng və kölgə tokenləri `tailwind.config.js`-dədir.
+Shared styles live in `src/assets/css/tailwind.css` (`btn-brand`, `arrow-btn`, `no-scrollbar`). Color and shadow tokens are in `tailwind.config.js`.
 
-## Layihə strukturu
+## Project structure
 
 ```
 src/
-  api/            məlumat sorğuları
+  api/            data requests
   componets/
     common/       Header, Footer, NavLinks
-    ui/           məhsul kartları, filtrlər, səbət, formalar və s.
-  context/        AppContext (məhsullar, səbət, sevimlilər, filtrlər, istifadəçi)
-  data/           kateqoriyalar və məhsul məlumatları
-  firebase/       Firebase qurulumu və giriş funksiyaları
+    ui/           product cards, filters, cart, forms, etc.
+  context/        AppContext (products, cart, wishlist, filters, user)
+  data/           categories and product data
+  firebase/       Firebase setup and auth helpers
   layouts/        AppLayout
-  pages/          səhifələr
-  router/         marşrutlar
+  pages/          pages
+  router/         routes
 ```
 
-## Qeydlər
+## Notes
 
-- Məhsullar `src/data/categoriesData.jsx` faylından gəlir.
-- Firebase konfiqurasiyası `src/firebase/firebase.js` faylındadır. `.env` faylındakı `REACT_APP_*` dəyişənləri Vite tərəfindən oxunmur.
-- `.env` faylı git-də izlənir. Gizli açar saxlayırsa, onu `.gitignore`-a əlavə edib izləmədən çıxarmaq məsləhətdir.
-- Səbətdə ödəniş düyməsi və səhifəsi hələ yoxdur (`CheckOutPage.jsx` mövcud olmayan komponenti import edir və marşruta bağlı deyil).
+- Products come from `src/data/categoriesData.jsx`.
+- The Firebase config lives in `src/firebase/firebase.js`. The `REACT_APP_*` variables in `.env` are not read by Vite.
+- `.env` is tracked by git. If it holds any secret keys, add it to `.gitignore` and remove it from tracking.
+- The cart has no checkout button or page yet (`CheckOutPage.jsx` imports a component that does not exist and is not linked to a route).
