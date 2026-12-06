@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { useContextApp } from "../../context/AppContext";
 import { IoMdHeartEmpty, IoMdHeart } from "react-icons/io";
+import { IoCartOutline, IoCheckmark } from "react-icons/io5";
 import { FaStar } from "react-icons/fa";
 
 export default function ProductItem({ product }) {
@@ -13,100 +14,97 @@ export default function ProductItem({ product }) {
     isInCart,
   } = useContextApp();
 
+  const reviews = product.reviews || [];
   const averageRating =
-    product.reviews.length > 0
-      ? product.reviews.reduce((acc, review) => acc + review.rating, 0) /
-        product.reviews.length
+    reviews.length > 0
+      ? reviews.reduce((acc, review) => acc + review.rating, 0) / reviews.length
       : 0;
+  const favorited = isFavorited(product.product_id);
+  const inCart = isInCart(product.product_id);
 
   return (
-    <div className="group relative shadow-lg rounded-lg overflow-hidden bg-white  transition-all duration-300 hover:scale-105">
-      <div className="relative flex items-center justify-center h-[250px] bg-[#F5F5F5] ">
-        <div className="w-[55px] h-[26px] z-30 bg-[#FF7518] rounded-md absolute top-[12px] left-[8px]">
-          <p className="font-normal text-[12px] text-center py-1 text-[#FAFAFA]">
-            -{product.discount ? product.discount.toFixed(0) : 0}%
-          </p>
-        </div>
+    <div className="group">
+      <div className="relative aspect-[3/4] overflow-hidden rounded-2xl bg-stone-100 dark:bg-[#1c1c1c]">
         <Link
-          className="absolute inset-0 flex justify-center items-center"
           to={`/productdetails/${product.slug}`}
+          className="absolute inset-0"
+          aria-label={product.product_name}
         >
-          <figure className="w-full h-full aspect-auto transition-transform duration-300 group-hover:scale-105">
-            <img
-              src={product.image_url}
-              className="w-full h-full object-cover"
-              alt={product.product_name}
-            />
-          </figure>
+          <img
+            src={product.image_url}
+            alt={product.product_name}
+            loading="lazy"
+            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+          />
         </Link>
-        <figure className="size-[34px] rounded-full bg-white dark:bg-[#121212] absolute top-[12px] right-[12px] flex items-center justify-center">
-          {!isFavorited(product.product_id) ? (
-            <button
-              onClick={() => addToFavorites(product.product_id)}
-              className="text-[#FF7518] text-[23px] transition-all duration-300 hover:text-red-500"
-            >
-              <IoMdHeartEmpty />
-            </button>
-          ) : (
-            <button
-              onClick={() => removeFromFavorites(product.product_id)}
-              className="text-red-500 text-[23px] transition-all duration-300"
-            >
-              <IoMdHeart />
-            </button>
-          )}
-        </figure>
-        <div
-          onClick={() => {
-            isInCart(product.product_id)
-              ? removeFromCart(product.product_id)
-              : addToCart(product.product_id);
-          }}
-          className="absolute cursor-pointer bottom-[-10px] py-[8px] hidden group-hover:flex space-x-[3px] items-center justify-center w-full bg-black dark:bg-[#202020]"
+
+        {product.discount > 0 && (
+          <span className="absolute left-3 top-3 rounded-full bg-white px-2.5 py-1 text-xs font-medium text-[#C2530A]">
+            -{product.discount.toFixed(0)}%
+          </span>
+        )}
+
+        <button
+          onClick={() =>
+            favorited
+              ? removeFromFavorites(product.product_id)
+              : addToFavorites(product.product_id)
+          }
+          aria-label={favorited ? "Sevimlilərdən çıxar" : "Sevimlilərə əlavə et"}
+          aria-pressed={favorited}
+          className={`absolute right-3 top-3 flex size-9 items-center justify-center rounded-full bg-white text-[20px] transition-opacity duration-200 focus-visible:opacity-100 ${
+            favorited
+              ? "text-red-500 opacity-100"
+              : "text-stone-800 opacity-100 md:opacity-0 md:group-hover:opacity-100"
+          }`}
         >
-          <figure className="size-[24px] text-white">
-            <img src="/sebet.svg" className="object-cover" alt="Cart Icon" />
-          </figure>
-          {isInCart(product.product_id) ? (
-            <button className="text-white text-[12px] font-normal">
-              Səbətdən Sil
-            </button>
-          ) : (
-            <button className="text-white text-[12px] font-normal">
-              Səbətə Əlavə et
-            </button>
-          )}
-        </div>
+          {favorited ? <IoMdHeart /> : <IoMdHeartEmpty />}
+        </button>
       </div>
 
-      <div className="p-4 flex flex-col dark:bg-[#252525]">
-        <p className="font-semibold text-[16px] text-[#000000] dark:text-[#FAFAFA] mb-[8px] line-clamp-1">
-          {product.product_name}
-        </p>
-        <div className="space-x-[12px] flex items-center mb-[8px]">
-          <p className="text-[17px] font-medium text-[#FF7518]">
-            ${product.price}
-          </p>
-          <p className="text-[14px] font-medium text-[#a7a7a7] dark:text-gray-400 line-through">
-            ${product.original_price}
-          </p>
-        </div>
-        <div className="flex items-center mb-2 space-x-2 sm:space-x-3">
-          {/* Average Rating */}
-          <p className="text-[12px] sm:text-[14px] text-[#7F7F7F] dark:text-gray-400 font-semibold">
-            {averageRating.toFixed(1)}
-          </p>
-
-          {/* Star Icons */}
-          <div className="flex space-x-[2px] sm:space-x-[4px]">
-            <FaStar className={`w-[12px] sm:w-[14px]  text-yellow-400`} />
+      <div className="flex items-start justify-between gap-3 px-1 pt-3">
+        <div className="min-w-0">
+          <Link
+            to={`/productdetails/${product.slug}`}
+            className="line-clamp-1 text-sm font-medium text-stone-900 hover:text-[#C2530A] dark:text-stone-100 dark:hover:text-[#FF7518]"
+          >
+            {product.product_name}
+          </Link>
+          <div className="mt-1 flex items-baseline gap-2">
+            <span className="text-base font-semibold text-stone-900 dark:text-white">
+              ${product.price}
+            </span>
+            {product.original_price > product.price && (
+              <span className="text-sm text-stone-500 line-through dark:text-stone-400">
+                ${product.original_price}
+              </span>
+            )}
           </div>
-
-          {/* Reviews Count */}
-          <p className="text-[12px] sm:text-[13px] text-[#7F7F7F] dark:text-gray-400">
-            ({product.reviews.length})
-          </p>
+          {reviews.length > 0 && (
+            <div className="mt-1 flex items-center gap-1 text-xs text-stone-600 dark:text-stone-400">
+              <FaStar className="text-amber-400" />
+              {averageRating.toFixed(1)}
+              <span>({reviews.length})</span>
+            </div>
+          )}
         </div>
+
+        <button
+          onClick={() =>
+            inCart
+              ? removeFromCart(product.product_id)
+              : addToCart(product.product_id)
+          }
+          aria-label={inCart ? "Səbətdən çıxar" : "Səbətə əlavə et"}
+          aria-pressed={inCart}
+          className={`flex size-10 shrink-0 items-center justify-center rounded-full text-lg transition-colors duration-200 ${
+            inCart
+              ? "bg-stone-900 text-white dark:bg-white dark:text-stone-900"
+              : "bg-[#FF7518] text-stone-950 hover:bg-[#e8670f]"
+          }`}
+        >
+          {inCart ? <IoCheckmark /> : <IoCartOutline />}
+        </button>
       </div>
     </div>
   );

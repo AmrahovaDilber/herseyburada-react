@@ -5,14 +5,16 @@ import { Link } from "react-router-dom";
 
 export default function AboutPage() {
   return (
-    <main className="w-full  mx-auto pt-10 font-poppins">
-      <div className="mb-10">
-        <Link to="/" className="opacity-50 hover:opacity-80">
+    <main className="w-full mx-auto pt-8 font-poppins">
+      <nav className="mb-8 flex items-center gap-3 text-sm text-stone-500 dark:text-stone-400">
+        <Link to="/" className="transition-colors hover:text-[#FF7518]">
           Ana Səhifə
         </Link>
-        <span className="opacity-50 mx-3">/</span>
-        <Link to="/about">Haqqımızda</Link>
-      </div>
+        <span>/</span>
+        <Link to="/about" className="font-semibold text-stone-900 dark:text-white">
+          Haqqımızda
+        </Link>
+      </nav>
       <AboutSection />
       <StatsGrid />
       <Services />

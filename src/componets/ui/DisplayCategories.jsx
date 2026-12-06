@@ -44,7 +44,7 @@ const DisplayCategories = () => {
     <ul
       className={`${
         mobileMenuOpen ? "block" : "hidden"
-      } relative group lg:block bg-transparent shadow-md lg:shadow-none rounded-lg lg:rounded-none`}
+      } relative group lg:block bg-transparent shadow-sm lg:shadow-none rounded-lg lg:rounded-none`}
     >
       {categories.map((item, index) => {
         const isActive =
@@ -85,7 +85,7 @@ const DisplayCategories = () => {
 
             {/* Dropdown content */}
             {(activeDropdown === index || (mobileMenuOpen && isActive)) && (
-              <div className="lg:absolute lg:left-full lg:top-0 w-full lg:w-[calc(100vw)] max-w-[1050px] p-4 bg-white dark:bg-[#202020] border border-gray-300 shadow-lg z-30 h-[500px] rounded-lg">
+              <div className="lg:absolute lg:left-full lg:top-0 w-full lg:w-[calc(100vw)] max-w-[1050px] p-4 bg-white dark:bg-[#202020] border border-gray-300 shadow-sm z-30 h-[500px] rounded-lg">
                 <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
                   {item.subkateqoriyalar?.map((subkateqoriya, subIndex) => {
                     const isSubActive = currentPath.includes(

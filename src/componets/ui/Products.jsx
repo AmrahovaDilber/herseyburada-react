@@ -1,4 +1,4 @@
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { useContextApp } from "../../context/AppContext";
 import { useEffect, useState } from "react";
 import ProductItem from "./ProductItem";
@@ -91,17 +91,50 @@ export default function Products() {
 
   return (
     <div className="products-page">
-    <div className="products border border-gray-200 grid grid-cols-2 sm:grid-cols-4 gap-[18px] sm:gap-[30px] shadow-md rounded-lg p-3 bg-white dark:bg-[#1a1a1a]">
-      {filteredProducts.length > 0 ? (
-        filteredProducts.map((product, index) => (
-          <ProductItem key={index} product={product} />
-        ))
-      ) : (
-        <p className="col-span-full text-center h-[100%] text-gray-500 font-medium py-6 text-lg dark:text-[#fff] bg-gray-50 dark:bg-[#202020] border border-dashed border-gray-300 rounded-lg shadow-sm">
-          Bu kateqoriya üçün məhsul yoxdur.
-        </p>
-      )}
+      <div className="mb-8 border-b border-stone-200 pb-6 dark:border-stone-800">
+        <nav aria-label="Naviqasiya yolu" className="mb-3 text-xs text-stone-600 dark:text-stone-400">
+          <Link to="/" className="hover:text-stone-950 hover:underline underline-offset-4 dark:hover:text-white">
+            Ana səhifə
+          </Link>
+          {slug && (
+            <>
+              <span className="mx-2" aria-hidden="true">/</span>
+              {subcategorySlug ? (
+                <Link to={`/products/${slug}`} className="hover:text-stone-950 hover:underline underline-offset-4 dark:hover:text-white">
+                  {slug}
+                </Link>
+              ) : (
+                <span className="text-stone-900 dark:text-white">{slug}</span>
+              )}
+            </>
+          )}
+          {subcategorySlug && (
+            <>
+              <span className="mx-2" aria-hidden="true">/</span>
+              <span className="text-stone-900 dark:text-white">{subcategorySlug}</span>
+            </>
+          )}
+        </nav>
+        <div className="flex items-baseline justify-between gap-4">
+          <h1 className="text-3xl font-light tracking-tight text-stone-900 dark:text-white md:text-4xl">
+            {subcategorySlug || slug || "Bütün məhsullar"}
+          </h1>
+          <span className="shrink-0 text-sm text-stone-600 dark:text-stone-400">
+            {filteredProducts.length} məhsul
+          </span>
+        </div>
+      </div>
+      <div className="products grid grid-cols-2 gap-x-4 gap-y-10 sm:grid-cols-3 sm:gap-x-6 lg:grid-cols-4">
+        {filteredProducts.length > 0 ? (
+          filteredProducts.map((product, index) => (
+            <ProductItem key={index} product={product} />
+          ))
+        ) : (
+          <p className="col-span-full border border-stone-200 py-20 text-center text-base text-stone-600 dark:border-stone-800 dark:text-stone-300">
+            Bu kateqoriya üçün məhsul yoxdur.
+          </p>
+        )}
+      </div>
     </div>
-  </div>
   );
 }

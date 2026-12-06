@@ -6,9 +6,12 @@ export default function ReviewandDescription({ findProduct }) {
   const [activeTab, setActiveTab] = useState("Təsvir");
 
   return (
-    <div className="my-10 w-full  mx-auto p-8 bg-white dark:bg-[#202020] shadow-lg rounded-xl">
+    <div className="mx-auto my-10 w-full max-w-7xl">
       <div className="flex flex-col space-y-8">
-        <div className="flex items-center gap-4 border-b pb-4">
+        <div
+          role="tablist"
+          className="flex items-center gap-6 border-b border-stone-200 dark:border-stone-700 sm:gap-10"
+        >
           <TabButton
             label="Təsvir"
             activeTab={activeTab}
@@ -26,13 +29,13 @@ export default function ReviewandDescription({ findProduct }) {
         </div>
 
         {activeTab === "Təsvir" && (
-          <div className="text-gray-800 dark:text-white leading-relaxed">
-            <p className="text-lg">{findProduct.description}</p>
+          <div className="text-stone-700 dark:text-stone-200 leading-relaxed">
+            <p className="max-w-3xl text-base font-light sm:text-lg">{findProduct.description}</p>
           </div>
         )}
 
         {activeTab === "Rəylər" && (
-          <div className="space-y-8">
+          <div className="grid grid-cols-1 gap-x-12 md:grid-cols-2">
             {findProduct.reviews.map((review) => (
               <ProductReviewItem review={review} key={review.id}></ProductReviewItem>
             ))}

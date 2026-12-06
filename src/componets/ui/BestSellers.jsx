@@ -31,13 +31,13 @@ export default function BestSellers() {
         <div className="space-x-2 flex items-center">
           <button
             onClick={handlePrevClick}
-            className="bg-[#F5F5F5] w-10 h-10 md:w-12 md:h-12 rounded-full text-black flex justify-center items-center cursor-pointer"
+            className="arrow-btn"
           >
-            <IoIosArrowBack size={24} />
+            <IoIosArrowBack size={22} />
           </button>
           <button
             onClick={handleNextClick}
-            className="bg-[#F5F5F5] w-10 h-10 md:w-12 md:h-12 rounded-full text-black flex justify-center items-center cursor-pointer"
+            className="arrow-btn"
           >
             <IoIosArrowForward size={24} />
           </button>
@@ -59,7 +59,7 @@ export default function BestSellers() {
             slidesPerView: 5,
           },
         }}
-         className="w-full overflow-visible"
+         className="w-full !px-1 !pb-8 !pt-2"
       >
         {sortedSellerProducts.map((product, index) => (
           <SwiperSlide key={index}>

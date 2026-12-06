@@ -14,24 +14,33 @@ const FilterBySize = () => {
   const { selectedSizes, handleSizeChange } = useContextApp();
 
   return (
-    <div className=" rounded-lg ">
-      <h2 className="font-bold text-gray-700 dark:text-[#fff]  mb-3 text-lg border-b pb-2">
+    <div>
+      <h2 className="mb-4 text-xs font-medium uppercase tracking-[0.15em] text-stone-900 dark:text-white">
         Ölçü
       </h2>
-      <ul className="space-y-1 h-[170px] overflow-y-auto scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-gray-100">
-        {sizes.map(({ size }) => (
-          <li key={size} className=" rounded-md p-1">
-            <label className="flex items-center cursor-pointer text-gray-600 dark:text-[#fff]  ">
-              <input
-                type="checkbox"
-                className="form-checkbox h-4 w-4 text-blue-500 rounded focus:ring-0 focus:outline-none mr-3"
-                checked={selectedSizes.includes(size)}
-                onChange={() => handleSizeChange(size)}
-              />
-              <span className="font-medium">{size}</span>
-            </label>
-          </li>
-        ))}
+      <ul className="flex flex-wrap gap-2">
+        {sizes.map(({ size }) => {
+          const isSelected = selectedSizes.includes(size);
+          return (
+            <li key={size}>
+              <label
+                className={`flex h-10 min-w-[46px] cursor-pointer items-center justify-center border px-3 text-sm transition-colors duration-200 ${
+                  isSelected
+                    ? "border-stone-900 bg-stone-900 text-white dark:border-white dark:bg-white dark:text-stone-900"
+                    : "border-stone-200 bg-transparent text-stone-700 hover:border-stone-900 dark:border-stone-700 dark:text-stone-200 dark:hover:border-white"
+                }`}
+              >
+                <input
+                  type="checkbox"
+                  className="sr-only"
+                  checked={isSelected}
+                  onChange={() => handleSizeChange(size)}
+                />
+                {size}
+              </label>
+            </li>
+          );
+        })}
       </ul>
     </div>
   );

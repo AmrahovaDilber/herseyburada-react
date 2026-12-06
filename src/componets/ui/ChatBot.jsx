@@ -90,19 +90,19 @@ export default function ChatBot() {
     <>
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="fixed bottom-[70px] sm:bottom-4 right-4 flex items-center gap-1 p-3 z-50 bg-blue-500 text-white rounded-full shadow-lg hover:bg-blue-600 focus:outline-none"
+        className="fixed bottom-[70px] sm:bottom-6 right-4 sm:right-6 z-50 flex items-center gap-2 rounded-full bg-[#FF7518] px-5 py-3 font-semibold text-stone-950 transition-colors duration-200 hover:bg-[#e8670f] focus:outline-none"
       >
-        <span> Chat</span>
+        <span>Chat</span>
         <IoChatbubble />
       </button>
 
       {isOpen && (
-        <div className="fixed right-0 bottom-[60px] sm:bottom-0 mx-4 my-2 w-full max-w-[94%] sm:max-w-[500px] z-50 bg-white rounded-lg shadow-lg border border-gray-200 overflow-hidden">
-          <div className="flex justify-between items-center p-4 border-b border-gray-200">
-            <h2 className="text-lg font-bold">ChatBot</h2>
+        <div className="fixed right-0 bottom-[130px] sm:bottom-24 mx-4 sm:mr-6 w-full max-w-[94%] sm:max-w-[400px] z-50 overflow-hidden rounded-xl border border-stone-200 bg-white text-stone-900 shadow-sm dark:border-stone-700 dark:bg-[#202020] dark:text-white">
+          <div className="flex items-center justify-between bg-[#FF7518] px-5 py-4 text-stone-950">
+            <h2 className="flex items-center gap-2 text-lg font-semibold"><span className="size-2.5 rounded-full bg-green-300 shadow-[0_0_0_3px_rgba(255,255,255,0.3)]" />ChatBot</h2>
             <button
               onClick={() => setIsOpen(false)}
-              className="text-gray-600 hover:text-gray-800 focus:outline-none text-[24px]"
+              className="rounded-full px-2 text-[24px] leading-none text-white/80 transition-colors hover:bg-white/20 hover:text-white focus:outline-none"
             >
               &times;
             </button>
@@ -111,7 +111,7 @@ export default function ChatBot() {
           <div className="flex flex-col h-[400px] sm:h-96 p-4 space-y-4">
             <div className="flex flex-col space-y-4 mb-4 h-full overflow-y-auto">
               {messages.length === 0 && (
-                <div className="text-gray-500 text-center">
+                <div className="text-stone-500 dark:text-stone-400 text-center text-sm">
                   Xoş gəldiniz! Bu gün alış-verişinizdə sizə necə kömək edə
                   bilərəm?
                 </div>
@@ -119,10 +119,10 @@ export default function ChatBot() {
               {messages.map((message, index) => (
                 <div
                   key={index}
-                  className={`p-3 rounded-lg ${
+                  className={`max-w-[85%] px-4 py-2.5 text-sm shadow-sm ${
                     message.sender === "User"
-                      ? "bg-blue-500 text-white self-end"
-                      : "bg-gray-200 text-gray-800 self-start"
+                      ? "rounded-xl rounded-br-md bg-[#FF7518] text-stone-950 self-end"
+                      : "rounded-xl rounded-bl-md bg-stone-100 text-stone-800 self-start dark:bg-[#333] dark:text-stone-100"
                   }`}
                 >
                   {message.isImage ? (
@@ -138,7 +138,7 @@ export default function ChatBot() {
               ))}
 
               {loading && (
-                <div className="text-gray-500 text-center">Yüklənir...</div>
+                <div className="text-stone-500 dark:text-stone-400 text-center text-sm">Yüklənir...</div>
               )}
             </div>
 
@@ -149,16 +149,16 @@ export default function ChatBot() {
                 onChange={(e) => setValue(e.target.value)}
                 onKeyPress={handleKeyPress}
                 placeholder="Mesajınızı yazın..."
-                className="flex-1 p-2 border rounded-lg text-black focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="flex-1 rounded-full border border-stone-200 bg-stone-50 px-4 py-2 text-sm text-stone-900 outline-none transition-all focus:border-[#ff9130] focus:ring-4 focus:ring-[#ff9130]/20 dark:border-stone-700 dark:bg-[#2a2a2a] dark:text-white"
                 disabled={loading}
               />
 
               <button
                 onClick={getChatbotResponse}
-                className={`p-2 rounded-lg ${
+                className={`rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
                   loading
-                    ? "bg-gray-400 cursor-not-allowed"
-                    : "bg-blue-500 hover:bg-blue-600"
+                    ? "bg-stone-400 cursor-not-allowed"
+                    : "bg-[#FF7518] hover:bg-[#e8670f]"
                 } text-white`}
                 disabled={loading}
               >

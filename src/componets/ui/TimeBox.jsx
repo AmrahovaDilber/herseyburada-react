@@ -1,6 +1,6 @@
 export const TimeBox = ({ value, label }) => (
-    <div className="bg-white rounded-full w-16 h-16 flex flex-col items-center justify-center">
-      <span className="font-bold text-black">{value}</span>
-      <span className="text-xs text-black">{label}</span>
-    </div>
-  );
+  <div className="flex h-[68px] w-[68px] flex-col items-center justify-center rounded-xl bg-white/10 text-white">
+    <span className="text-lg font-semibold">{String(value).padStart(2, "0")}</span>
+    <span className="text-[11px] opacity-70">{label}</span>
+  </div>
+);

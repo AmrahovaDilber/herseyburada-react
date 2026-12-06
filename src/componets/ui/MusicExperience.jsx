@@ -26,11 +26,11 @@ const MusicExperience = () => {
 
  
   return (
-    <div className="bg-black my-[100px]  p-8">
-      <div className="max-w-[1200px] mx-auto flex flex-col md:flex-row gap-8">
+    <div className="my-[100px] overflow-hidden rounded-xl bg-[#111] p-8 md:p-14">
+      <div className="relative max-w-[1200px] mx-auto flex flex-col md:flex-row items-center gap-8">
         <div className="md:w-1/2 space-y-7">
-          <span className="text-green-400 font-semibold">Categories</span>
-          <h1 className="text-4xl text-white  font-semibold">
+          <span className="text-sm font-semibold tracking-wide text-[#00d856]">Categories</span>
+          <h1 className="text-3xl md:text-4xl text-white font-semibold leading-tight tracking-tight">
             Enhance Your Music Experience
           </h1>
           <div className="flex gap-6">
@@ -40,7 +40,7 @@ const MusicExperience = () => {
           </div>
 
           <Link to="/products/Elektronika">
-            <button className="w-[171px] h-[56px] bg-[#00d856] hover:bg-[#40A860]  rounded-md text-center text-[#1a1a1a] text-[19px]  font-medium mt-[40px]">
+            <button className="w-[171px] h-[56px] bg-[#00d856] hover:bg-[#40A860] rounded-lg text-center text-[#1a1a1a] text-[16px] font-medium mt-[40px] transition-colors duration-200">
               İndi Al
             </button>
           </Link>

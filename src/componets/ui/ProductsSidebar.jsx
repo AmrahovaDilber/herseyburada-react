@@ -17,18 +17,32 @@ export default function ProductsSidebar() {
       {/* Mobile Toggle Button */}
       <button
         onClick={toggleSidebar}
-        className="md:hidden p-2 fixed top-18 left-2 text-gray-700 dark:text-gray-200 focus:outline-none z-40"
-        aria-label="Toggle Sidebar"
+        className="md:hidden fixed bottom-20 left-4 z-40 flex items-center gap-2 bg-[#FF7518] px-5 py-3 text-xs font-medium uppercase tracking-[0.15em] text-stone-950 transition-colors duration-200 hover:bg-[#e8670f]"
+        aria-label="Filtrləri aç"
+        aria-expanded={isOpen}
       >
-        <HiOutlineMenuAlt3 className="w-7 h-7" />
+        <HiOutlineMenuAlt3 className="w-5 h-5" />
+        Filtrlər
       </button>
 
       {/* Sidebar */}
       <div
         className={`fixed top-0 left-0 h-[100vh] transform ${
           isOpen ? "translate-x-0" : "-translate-x-full"
-        } md:translate-x-0 w-[244px] overflow-y-auto md:sticky top-0 space-y-6 border border-gray-200 dark:border-gray-700 shadow-md p-4 bg-white dark:bg-[#202020] z-50 transition-transform duration-300 ease-in-out`}
+        } md:translate-x-0 w-[280px] md:w-[260px] md:shrink-0 overflow-y-auto md:sticky md:top-24 md:h-auto md:max-h-[calc(100vh-7rem)] md:self-start space-y-8 divide-y divide-stone-200 dark:divide-stone-800 border-r border-stone-200 dark:border-stone-800 p-5 md:border-r-0 md:p-0 md:pr-8 bg-white dark:bg-[#121212] z-50 transition-transform duration-300 ease-in-out [&>*:not(:first-child)]:pt-8`}
       >
+        <div className="flex items-center justify-between md:hidden">
+          <span className="text-xl font-light tracking-tight text-stone-900 dark:text-white">
+            Filtrlər
+          </span>
+          <button
+            onClick={toggleSidebar}
+            className="p-1.5 text-stone-600 hover:text-stone-950 dark:text-stone-300 dark:hover:text-white"
+            aria-label="Filtrləri bağla"
+          >
+            ✕
+          </button>
+        </div>
         {/* Filters */}
         <FilterProductSubCategories />
         <FilterByPrice />
@@ -39,7 +53,7 @@ export default function ProductsSidebar() {
       {/* Overlay for Mobile */}
       {isOpen && (
         <div
-          className="fixed inset-0 bg-black opacity-50 z-40 md:hidden"
+          className="fixed inset-0 bg-black/40 z-40 md:hidden"
           onClick={toggleSidebar}
           aria-label="Close Sidebar"
         ></div>

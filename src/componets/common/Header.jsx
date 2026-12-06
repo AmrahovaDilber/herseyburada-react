@@ -1,9 +1,10 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useContextApp } from "../../context/AppContext";
 import { doSignOut } from "../../firebase/auth";
 import { IoIosSearch, IoMdClose } from "react-icons/io";
 import NavLinks from "./NavLinks";
+import data, { servicesData } from "../../data/categoriesData";
 import { FaBars } from "react-icons/fa";
 import { RiMenuSearchLine } from "react-icons/ri";
 import { IoHomeOutline, IoMoonOutline, IoSunnyOutline } from "react-icons/io5";
@@ -11,94 +12,80 @@ export default function Header() {
   const { userLoggedIn, handleInputChange, query, darkMode, toggleDarkMode } =
     useContextApp();
   const [isMobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [isVisible, setIsVisible] = useState(true);
-  const [lastScrollY, setLastScrollY] = useState(0);
 
   const navigate = useNavigate();
 
-  useEffect(() => {
-    const controlHeader = () => {
-      const currentScrollY = window.scrollY;
-
-      if (currentScrollY > lastScrollY) {
-        // Scrolling down
-        setIsVisible(false);
-      } else {
-        // Scrolling up
-        setIsVisible(true);
-      }
-
-      setLastScrollY(currentScrollY);
-    };
-
-    window.addEventListener("scroll", controlHeader);
-
-    return () => {
-      window.removeEventListener("scroll", controlHeader);
-    };
-  }, [lastScrollY]);
-
   return (
     <>
-      <header
-        className={`border-b-[1px] sticky top-0 z-[999] transition-transform duration-300 ${
-          isVisible ? "translate-y-0" : "-translate-y-full"
-        } bg-white dark:bg-[#121212] border-gray-200 dark:border-gray-700`}
-      >
-        <div className="max-w-7xl mx-auto px-4 lg:px-0">
-          <div className="flex justify-between items-center py-4 md:space-x-10">
-            {/* Logo Section */}
-            <div className="flex justify-start lg:w-0 lg:flex-1">
-              <Link to="/">
-                <img
-                  className={`h-8 w-auto sm:h-10 ${
-                    darkMode ? "fill-white" : ""
-                  }`}
-             
-                  src={darkMode ? "/download.svg" : "/herseyburada.svg"}
-                  
-            
-                
-                  alt="Logo"
-                />
-              </Link>
-            </div>
-            {/* Mobile Menu Button */}
-            <div className="flex lg:hidden">
-              <button
-                type="button"
-                className="bg-white dark:bg-[#202020] rounded-md p-2 inline-flex items-center justify-center text-gray-400 dark:text-gray-300 hover:text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-500"
-                onClick={() => setMobileMenuOpen(!isMobileMenuOpen)}
-              >
-                <FaBars className="h-6 w-6" />
-              </button>
-            </div>
+      <div className="bg-stone-950 px-4 py-2 text-center text-xs tracking-wide text-white">
+        {servicesData[0].description}
+      </div>
+      <header className="sticky top-0 z-[999] border-b border-stone-200 bg-white dark:border-stone-800 dark:bg-[#121212]">
+        <div className="mx-auto flex h-16 max-w-7xl items-center px-4 xl:px-0">
+          <div className="flex flex-1 items-center">
+            <button
+              type="button"
+              aria-label="Menyunu aç"
+              className="inline-flex items-center justify-center rounded-md p-2 text-stone-700 hover:bg-stone-100 dark:text-stone-200 dark:hover:bg-stone-800 lg:hidden"
+              onClick={() => setMobileMenuOpen(!isMobileMenuOpen)}
+            >
+              <FaBars className="h-5 w-5" />
+            </button>
+            <nav className="hidden items-center gap-6 text-sm text-stone-700 dark:text-stone-200 lg:flex">
+              <Link to="/products/Qadın" className="hover:text-[#C2530A] dark:hover:text-[#FF7518]">Qadın</Link>
+              <Link to="/products/Kişi" className="hover:text-[#C2530A] dark:hover:text-[#FF7518]">Kişi</Link>
+              <Link to="/about" className="hover:text-[#C2530A] dark:hover:text-[#FF7518]">Haqqımızda</Link>
+            </nav>
+          </div>
 
-            {/* Search Bar (Visible on Larger Screens) */}
-            <div className="hidden lg:flex items-center py-[2px] grow mr-4 rounded-full border bg-white dark:bg-[#202020] shadow-sm transition-all duration-300">
+          <Link to="/" className="shrink-0">
+            <img
+              className="h-8 w-auto sm:h-9"
+              src={darkMode ? "/download.svg" : "/herseyburada.svg"}
+              alt="hərşeyburada"
+            />
+          </Link>
+
+          <div className="flex flex-1 items-center justify-end gap-4">
+            <label className="hidden w-44 items-center rounded-full bg-stone-100 transition-shadow focus-within:ring-2 focus-within:ring-[#FF7518]/60 hover:bg-stone-200/70 dark:bg-[#202020] dark:hover:bg-[#262626] lg:flex xl:w-60">
+              <span className="sr-only">Axtarış</span>
               <input
-                className="bg-transparent placeholder-gray-500 dark:placeholder-gray-400 outline-none text-sm grow px-6 py-2 text-gray-900 dark:text-gray-200 transition-all duration-200"
+                className="grow bg-transparent px-4 py-2 text-sm text-stone-900 outline-none placeholder:text-stone-500 dark:text-stone-200 dark:placeholder:text-stone-400"
                 type="text"
                 value={query}
-                placeholder="Nə ilə maraqlanırsınız?"
+                placeholder="Axtar..."
                 onChange={handleInputChange}
               />
-              <Link className="h-8 w-8 bg-[#ff9130] dark:bg-[#fff] dark:text-[#1a1a1a] rounded-full cursor-pointer text-white flex justify-center items-center mr-1 transition-colors duration-300 ease-in-out shadow-md">
-                <IoIosSearch className="fa-solid fa-magnifying-glass text-[18px]" />
-              </Link>
-            </div>
-
-            {/* Navigation Links (Visible on Larger Screens) */}
-            <div className="hidden lg:flex items-center justify-end lg:flex-1 lg:w-0">
+              <IoIosSearch className="mr-3 shrink-0 text-lg text-stone-500 dark:text-stone-300" />
+            </label>
+            <div className="hidden lg:flex">
               <NavLinks />
             </div>
           </div>
         </div>
 
+        <nav
+          aria-label="Kateqoriyalar"
+          className="hidden border-t border-stone-100 dark:border-stone-800 lg:block"
+        >
+          <ul className="mx-auto flex max-w-7xl items-center justify-center gap-6 px-4 py-2.5 text-[13px] text-stone-600 dark:text-stone-300 xl:gap-8">
+            {data.kateqoriyalar.map((cat) => (
+              <li key={cat.kateqoriya_id}>
+                <Link
+                  to={`/products/${cat.kateqoriya_adı}`}
+                  className="whitespace-nowrap hover:text-stone-950 hover:underline underline-offset-4 dark:hover:text-white"
+                >
+                  {cat.kateqoriya_adı}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
         {/* Mobile Menu */}
         {isMobileMenuOpen && (
           <div className="fixed top-0 left-0 w-full p-2 transition transform origin-top lg:hidden bg-white dark:bg-[#202020]">
-            <div className="rounded-lg shadow-lg ring-1 ring-black ring-opacity-5 bg-white dark:bg-[#202020] divide-y-2 divide-gray-50 dark:divide-gray-700">
+            <div className="rounded-lg shadow-sm ring-1 ring-black ring-opacity-5 bg-white dark:bg-[#202020] divide-y-2 divide-gray-50 dark:divide-gray-700">
               <div className="pt-5 pb-6 px-5">
                 <div className="flex items-center justify-between">
                   <Link to="/">
@@ -199,7 +186,7 @@ export default function Header() {
 
       {/* Responsive Footer with Icons */}
 
-      <footer className="fixed bottom-0 left-0 w-full bg-white dark:bg-gray-900 shadow-md lg:hidden z-[999]">
+      <footer className="fixed bottom-0 left-0 w-full bg-white/90 dark:bg-gray-900/90 backdrop-blur-xl shadow-[0_-4px_20px_rgba(0,0,0,0.06)] lg:hidden z-[999]">
         <div className="flex justify-around items-center py-2 border-t-[1px] border-gray-200 dark:border-gray-700">
           <Link
             to="/"

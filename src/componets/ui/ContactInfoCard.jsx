@@ -1,20 +1,13 @@
-import { useContextApp } from '../../context/AppContext'; 
-
 const ContactInfoCard = ({ icon, title, description }) => {
-  const { darkMode } = useContextApp(); 
-
   return (
-    <div className={`border-b pb-[32px] ${darkMode ? 'border-gray-700' : 'border-black'}`}>
-      <div className="flex items-center mb-[24px]">
-        <div
-          className={`w-[40px] h-[40px] rounded-[31px] mr-[16px] flex justify-center items-center text-white
-            bg-[#ff7518]`}
-        >
-          <i className={`fa-solid ${icon} text-[20px]`} />
+    <div className="border-b border-stone-200 pb-8 last:border-b-0 last:pb-0 dark:border-stone-700">
+      <div className="mb-4 flex items-center">
+        <div className="mr-4 flex size-12 items-center justify-center rounded-full bg-[#ff7518] text-white shadow-sm">
+          <i className={`fa-solid ${icon} text-[18px]`} />
         </div>
-        <p className={`font-semibold ${darkMode ? 'text-white' : 'text-black'}`}>{title}</p>
+        <p className="text-lg font-semibold text-stone-900 dark:text-white">{title}</p>
       </div>
-      <div className={`space-y-[16px] text-[14px] ${darkMode ? 'text-gray-300' : 'text-gray-700'}`}>
+      <div className="space-y-2 text-sm text-stone-600 dark:text-stone-300">
         {description}
       </div>
     </div>

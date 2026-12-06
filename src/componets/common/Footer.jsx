@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 export default function Footer() {
   return (
     <div>
-      <footer className="bg-black dark:bg-[#121212] dark:border-t">
+      <footer className="bg-[#111] dark:bg-[#121212] dark:border-t mt-20 border-t border-t-white/10">
         <div className="w-full max-w-[1200px] mx-auto text-white py-8 md:py-12 flex flex-col justify-center items-center md:flex-row sm:justify-between mt-8 md:mt-12">
           <div className="mb-8 md:mb-0">
             <div className="space-y-4">
@@ -52,37 +52,37 @@ export default function Footer() {
         
             <Link
               to="/about"
-              className="text-base md:text-lg mb-4 opacity-70 hover:opacity-100 hover:underline"
+              className="text-base md:text-lg mb-4 opacity-70 hover:opacity-100 hover:text-[#FF7518] transition-all duration-200 hover:translate-x-1"
             >
               Haqqımızda
             </Link>
             <Link
               to="/gizliliksiyaseti"
-              className="text-base md:text-lg mb-4 opacity-70 hover:opacity-100 hover:underline"
+              className="text-base md:text-lg mb-4 opacity-70 hover:opacity-100 hover:text-[#FF7518] transition-all duration-200 hover:translate-x-1"
             >
               Gizlilik Siyasəti
             </Link>
             <Link
               to="/istifadesertleri"
-              className="text-base md:text-lg mb-4 opacity-70 hover:opacity-100 hover:underline"
+              className="text-base md:text-lg mb-4 opacity-70 hover:opacity-100 hover:text-[#FF7518] transition-all duration-200 hover:translate-x-1"
             >
               İstifadə Şərtləri
             </Link>
             <Link
               to="/contact"
-              className="text-base md:text-lg mb-4 opacity-70 hover:opacity-100 hover:underline"
+              className="text-base md:text-lg mb-4 opacity-70 hover:opacity-100 hover:text-[#FF7518] transition-all duration-200 hover:translate-x-1"
             >
               Əlaqə
             </Link>
           </div>
 
           <div className="flex flex-col">
-          <img src='/qr.png' className="w-[150px]"></img>
+          <img src="/qr.png" className="w-[130px] rounded-xl ring-1 ring-white/20" alt="QR" />
     
           </div>
         </div>
 
-        <div className="flex items-center justify-center bg-black dark:bg-[#2a2a2a] gap-x-2 py-4 border-t border-[#141414]">
+        <div className="flex items-center justify-center bg-black dark:bg-[#2a2a2a] gap-x-2 py-4 border-t border-white/10">
           <div className="text-sm text-[#d9d9d9]">
             <a href="#">Copyright Rimel 2024. Bütün hüquqlar qorunur</a>
           </div>

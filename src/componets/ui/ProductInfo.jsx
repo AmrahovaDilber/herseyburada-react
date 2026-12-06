@@ -1,23 +1,28 @@
 function ProductInfo({ findProduct }) {
   return (
-    <div className="space-y-2">
-      <div className="text-lg sm:text-xl lg:text-2xl font-semibold mb- text-gray-900 dark:text-[#fff]">
+    <div className="space-y-4">
+      <h1 className="text-3xl font-light leading-tight tracking-tight text-stone-900 dark:text-[#fff] sm:text-4xl lg:text-5xl">
         {findProduct.product_name}
-      </div>
-      <div className="flex flex-col sm:flex-row items-start sm:items-center mb-6 gap-4 sm:gap-6">
+      </h1>
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+        <div
+          role="img"
+          aria-label="Reytinq: 5 ulduzdan 3"
+          className="inline-flex space-x-1 text-sm text-amber-400"
+        >
+          <i className="fa-solid fa-star" />
+          <i className="fa-solid fa-star" />
+          <i className="fa-solid fa-star" />
+          <i className="fa-regular fa-star" />
+          <i className="fa-regular fa-star" />
+        </div>
 
-        <div className="inline-flex text-yellow-500 space-x-1">
-          <i className="fa-solid fa-star" />
-          <i className="fa-solid fa-star" />
-          <i className="fa-solid fa-star" />
-          <i className="fa-regular fa-star" />
-          <i className="fa-regular fa-star" />
-        </div>
-     
-    
-        <div className="text-green-500 font-medium border-t sm:border-t-0 sm:border-l pl-0 sm:pl-4 pt-2 sm:pt-0">
-          {findProduct.stockStatus}
-        </div>
+        {findProduct.stockStatus && (
+          <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-[0.15em] text-green-800 dark:text-green-400">
+            <span className="h-1.5 w-1.5 rounded-full bg-green-700 dark:bg-green-400" aria-hidden="true" />
+            {findProduct.stockStatus}
+          </div>
+        )}
       </div>
     </div>
   );

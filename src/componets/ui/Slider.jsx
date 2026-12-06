@@ -1,122 +1,69 @@
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Pagination, Autoplay } from "swiper/modules";
 import { Link } from "react-router-dom";
-import banner1 from "../../../public/banner1.png";
-import banner2 from "../../../public/banner2.png";
-import banner3 from "../../../public/banner3.png";
-import banner4 from "../../../public/banner4.png";
 
 import "swiper/css";
 import "swiper/css/pagination";
-import data from "../../data/categoriesData";
+
+const slides = [
+  {
+    to: "/products/Qadın",
+    image: "/girl2.png",
+    position: "object-center",
+    title: "Qış kolleksiyası",
+    text: "Qadın məhsullarında 50%-ə qədər endirim",
+    button: "İndi al",
+  },
+  {
+    to: "/products/Kişi",
+    image: "/man3.png",
+    position: "object-right",
+    title: "Kişi üçün seçimlər",
+    text: "Seçilmiş məhsullarda 40%-ə qədər endirim",
+    button: "İndi al",
+  },
+];
 
 export default function Slider() {
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-4 gap-4 h-auto md:h-[480px]">
-      
-      <div className="col-span-1 lg:col-span-3 h-[400px] lg:h-full">
-        <Swiper
-          modules={[Pagination, Autoplay]}
-          spaceBetween={50}
-          slidesPerView={1}
-          pagination={{
-            clickable: true,
-            renderBullet: (index, className) => {
-              return `<span class="${className} custom-bullet"></span>`;
-            },
-          }}
-          className="w-full h-full"
-          autoplay={{ delay: 3000 }}
-        >
-        
-          {data.kateqoriyalar.slice(0, 1).map((item, index) => (
-            <SwiperSlide key={index} className="h-full">
-              <Link to={`/products/${item.kateqoriya_adı}`}>
-                <div className="relative w-full h-full rounded-2xl overflow-hidden">
-                  <img
-                    src="/girl2.png"
-                    alt="Discount Banner"
-                    className="absolute inset-0 w-full h-full object-cover rounded-tl-lg rounded-tr-lg opacity-80 z-0"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-r from-black/50 to-transparent z-5"></div>
-                  <div className="absolute top-1/2 left-0 transform -translate-y-1/2 p-4 md:p-8 z-10">
-                    <div className="max-w-xs sm:max-w-md lg:max-w-lg">
-                      <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold mb-2 text-white drop-shadow-lg">
-                        Qadın Məhsullarına Böyük Endirim!
-                      </h1>
-                      <p className="text-sm sm:text-base mb-4 text-white drop-shadow-lg">
-                        Seçilmiş qadın məhsullarında 50%-ə qədər endirim!
-                      </p>
-                      <button className="bg-white text-violet-600 px-3 py-2 sm:px-5 sm:py-2 rounded-full font-medium hover:bg-gray-100">
-                        Daha Çox Məlumat →
-                      </button>
-                    </div>
-                  </div>
-                </div>
+    <Swiper
+      modules={[Pagination, Autoplay]}
+      slidesPerView={1}
+      loop
+      pagination={{
+        clickable: true,
+        renderBullet: (index, className) =>
+          `<span class="${className} custom-bullet"></span>`,
+      }}
+      autoplay={{ delay: 5000, disableOnInteraction: false }}
+      className="h-[420px] w-full sm:h-[520px] lg:h-[580px]"
+    >
+      {slides.map((slide) => (
+        <SwiperSlide key={slide.to}>
+          <div className="relative h-full w-full">
+            <img
+              src={slide.image}
+              alt=""
+              className={`absolute inset-0 h-full w-full object-cover ${slide.position}`}
+            />
+            <div className="absolute inset-0 bg-black/30" />
+            <div className="relative mx-auto flex h-full max-w-7xl flex-col items-center justify-center px-4 text-center text-white sm:items-start sm:text-left xl:px-0">
+              <h1 className="text-4xl font-light tracking-tight sm:text-5xl lg:text-6xl">
+                {slide.title}
+              </h1>
+              <p className="mt-3 max-w-sm text-base text-white/90 sm:text-lg">
+                {slide.text}
+              </p>
+              <Link
+                to={slide.to}
+                className="mt-8 bg-white px-9 py-3 text-xs font-medium uppercase tracking-[0.2em] text-stone-900 transition-colors hover:bg-[#FF7518]"
+              >
+                {slide.button}
               </Link>
-            </SwiperSlide>
-          ))}
-
-   
-
-          <SwiperSlide className="h-full">
-            <Link to="/products/Kişi">
-              <div className="relative w-full h-full rounded-2xl overflow-hidden">
-                <img
-                  src="/man3.png"
-                  alt="Discount Banner for Men"
-                  className="absolute inset-0 w-full h-full object-cover object-right rounded-bl-lg rounded-br-lg z-0"
-                />
-                <div className="absolute inset-0 bg-gradient-to-r from-blue-900/70 via-gray-900/50 to-transparent z-5"></div>
-                <div className="absolute bottom-1/2 right-0 transform translate-y-1/2 p-4 md:p-8 z-10 text-right">
-                  <div className="max-w-xs sm:max-w-md lg:max-w-lg">
-                    <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold mb-2 text-amber-300 drop-shadow-md">
-                      Kişi Məhsullarında Xüsusi Təkliflər!
-                    </h1>
-                    <p className="text-sm sm:text-base mb-4 text-amber-200 drop-shadow-sm">
-                      Seçilmiş kişi məhsullarında 40%-ə qədər endirim!
-                    </p>
-                    <button className="bg-amber-600 text-white px-3 py-2 sm:px-5 sm:py-2 rounded-lg font-semibold hover:bg-amber-500">
-                      Daha Çox Məlumat →
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </Link>
-          </SwiperSlide>
-        </Swiper>
-      </div>
-
-  
-      <div className="hidden lg:grid grid-cols-3 lg:grid-cols-1 lg:grid-rows-3 gap-4 h-[200px] lg:h-full">
-        <div className="relative h-full">
-          <Link to="/products/Qadın">
-            <img
-              src={banner1}
-              alt="Ad 1"
-              className="absolute inset-0 w-full h-full object-cover rounded-md"
-            />
-          </Link>
-        </div>
-        <div className="relative h-full">
-          <Link to="/cartpage">
-            <img
-              src={banner2}
-              alt="Ad 2"
-              className="absolute inset-0 w-full h-full object-cover rounded-md"
-            />
-          </Link>
-        </div>
-        <div className="relative h-full">
-          <Link to="/products/Elektronika">
-            <img
-              src={banner3}
-              alt="Ad 3"
-              className="absolute inset-0 w-full h-full object-cover rounded-md"
-            />
-          </Link>
-        </div>
-      </div>
-    </div>
+            </div>
+          </div>
+        </SwiperSlide>
+      ))}
+    </Swiper>
   );
 }

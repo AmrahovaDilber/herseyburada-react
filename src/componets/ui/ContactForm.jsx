@@ -1,13 +1,14 @@
 import { useForm } from 'react-hook-form';
 import { useRef } from 'react';
 import emailjs from '@emailjs/browser';
-import { useContextApp } from '../../context/AppContext';
+
+const inputClass =
+  "w-full rounded-xl border border-stone-200 bg-stone-50 px-4 text-stone-800 placeholder-stone-400 outline-none transition-all duration-200 focus:border-[#ff9130] focus:bg-white focus:ring-4 focus:ring-[#ff9130]/20 dark:border-stone-700 dark:bg-[#2a2a2a] dark:text-white dark:placeholder-stone-500 dark:focus:bg-[#333]";
 
 const ContactForm = () => {
   const formRef = useRef(); 
   const { register, handleSubmit, formState } = useForm();
   const { errors } = formState;
-  const { darkMode } = useContextApp();
 
   function onSubmit(data) {
     console.log(data);
@@ -27,7 +28,7 @@ const ContactForm = () => {
     <form 
       ref={formRef} 
       onSubmit={handleSubmit(onSubmit)} 
-      className={`py-8 px-6 sm:py-10 sm:px-8 lg:py-12 lg:px-12 space-y-8 border shadow-md rounded-md ${darkMode ? "bg-[#202020] border-[#444]" : "bg-white border-gray-100"}`}
+      className="py-8 px-6 sm:py-10 sm:px-8 lg:py-12 lg:px-12 space-y-6 rounded-xl bg-white dark:bg-[#202020] shadow-card ring-1 ring-black/5 dark:ring-white/10"
     >
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         <div>
@@ -41,9 +42,9 @@ const ContactForm = () => {
                 message: "Ad ən azı 3 simvol uzunluğunda olmalıdır"
               }
             })}
-            className={`h-12 px-4 rounded-md focus:ring focus:ring-[#ff9130]/50 outline-none w-full ${darkMode ? "bg-[#333] border-[#444] text-white focus:border-[#ff9130]" : "bg-gray-100 border-gray-300 text-gray-700 focus:border-[#ff9130]"}`}
+            className={`${inputClass} h-12`}
           />
-          <p className="text-red-500 mt-1">{errors.name?.message}</p>
+          <p className="mt-1 text-sm text-red-500">{errors.name?.message}</p>
         </div>
 
         <div>
@@ -57,9 +58,9 @@ const ContactForm = () => {
                 message: "Etibarlı email ünvanı daxil edin"
               }
             })}
-            className={`h-12 px-4 rounded-md focus:ring focus:ring-[#ff9130]/50 outline-none w-full ${darkMode ? "bg-[#333] border-[#444] text-white focus:border-[#ff9130]" : "bg-gray-100 border-gray-300 text-gray-700 focus:border-[#ff9130]"}`}
+            className={`${inputClass} h-12`}
           />
-          <p className="text-red-500 mt-1">{errors.email?.message}</p>
+          <p className="mt-1 text-sm text-red-500">{errors.email?.message}</p>
         </div>
 
         <div>
@@ -73,9 +74,9 @@ const ContactForm = () => {
                 message: "Zəhmət olmasa düzgün telefon formatı daxil edin"
               }
             })}
-            className={`h-12 px-4 rounded-md focus:ring focus:ring-[#ff9130]/50 outline-none w-full ${darkMode ? "bg-[#333] border-[#444] text-white focus:border-[#ff9130]" : "bg-gray-100 border-gray-300 text-gray-700 focus:border-[#ff9130]"}`}
+            className={`${inputClass} h-12`}
           />
-          <p className="text-red-500 mt-1">{errors.phone?.message}</p>
+          <p className="mt-1 text-sm text-red-500">{errors.phone?.message}</p>
         </div>
       </div>
 
@@ -85,15 +86,15 @@ const ContactForm = () => {
             required: "Zəhmət olmasa sahəni doldurun"
           })}
           placeholder="Mesajınız"
-          className={`h-52 px-4 py-3 rounded-md focus:ring focus:ring-[#ff9130]/50 outline-none w-full resize-none ${darkMode ? "bg-[#333] border-[#444] text-white focus:border-[#ff9130]" : "bg-gray-100 border-gray-300 text-gray-700 focus:border-[#ff9130]"}`}
+          className={`${inputClass} h-52 py-3 resize-none`}
         ></textarea>
-        <p className="text-red-500 mt-1">{errors.message?.message}</p>
+        <p className="mt-1 text-sm text-red-500">{errors.message?.message}</p>
       </div>
 
       <div className="flex justify-center sm:justify-end">
         <button 
           type="submit" 
-          className="px-6 py-3 rounded-md text-white bg-orange-600 font-medium hover:bg-orange-500 transition duration-300 ease-in-out"
+          className="btn-brand w-full sm:w-auto"
         >
           Mesajı Göndər
         </button>

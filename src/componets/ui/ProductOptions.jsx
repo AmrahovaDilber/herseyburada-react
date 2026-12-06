@@ -20,44 +20,55 @@ function ProductOptions({ findProduct }) {
     }
   };
 
-  
+
   const availableColors = colors.filter(color => findProduct.colors.includes(color.name));
 
   return (
     <div className="space-y-6">
-    
-      <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-4">
-        <div className="text-base sm:text-lg font-semibold text-gray-800 dark:text-[#fff]">Rəng:</div>
-        <div className="flex flex-wrap gap-4">
+      <div className="space-y-3">
+        <div className="text-xs font-medium uppercase tracking-[0.15em] text-stone-600 dark:text-stone-400">
+          Rəng
+          {selectedColor ? (
+            <span className="ml-2 normal-case tracking-normal text-stone-900 dark:text-white">
+              {selectedColor}
+            </span>
+          ) : null}
+        </div>
+        <div className="flex flex-wrap gap-2">
           {availableColors.map((color, index) => {
             const isSelected = selectedColor === color.name;
 
             return (
-              <label
+              <button
+                type="button"
                 key={index}
-                className="cursor-pointer"
+                aria-label={color.name}
+                aria-pressed={isSelected}
+                className={`flex h-11 w-11 items-center justify-center border transition-colors duration-200 ${
+                  isSelected
+                    ? "border-stone-900 dark:border-white"
+                    : "border-stone-200 hover:border-stone-500 dark:border-stone-700 dark:hover:border-stone-400"
+                }`}
                 onClick={() => handleColorChange(color.name)}
               >
-                <div
-                  className={`w-8 h-8 rounded-full border-2 ${
-                    isSelected ? "border-blue-600 ring-2 ring-blue-400" : "border-gray-300"
-                  } ${color.bgColorClass} ${isSelected ? "shadow-md" : ""}`}
-                ></div>
-                <span className="sr-only">{color.name}</span>
-              </label>
+                <span
+                  className={`block h-7 w-7 border border-stone-300 dark:border-stone-600 ${color.bgColorClass}`}
+                />
+              </button>
             );
           })}
         </div>
       </div>
 
-    
-      <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-4">
-        <div className="text-base sm:text-lg font-semibold text-gray-800 dark:text-[#fff]">Ölçülər:</div>
+      <div className="space-y-3">
+        <div className="text-xs font-medium uppercase tracking-[0.15em] text-stone-600 dark:text-stone-400">
+          Ölçülər
+        </div>
         <div className="flex flex-wrap gap-2">
           {findProduct.sizes.map((size, index) => (
             <div
               key={index}
-              className="border border-gray-300 rounded-md px-3 py-1 text-sm text-gray-700 dark:text-[#fff] dark:bg-[#202020] peer-checked:bg-gray-300"
+              className="flex h-11 min-w-[44px] items-center justify-center border border-stone-200 px-3 text-sm text-stone-800 transition-colors duration-200 hover:border-stone-900 dark:border-stone-700 dark:text-[#fff] dark:hover:border-white"
             >
               {size}
             </div>

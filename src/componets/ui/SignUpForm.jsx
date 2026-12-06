@@ -51,28 +51,58 @@ const SignupForm = () => {
     }
   }
 
+  const inputClass = `w-full rounded-xl border px-4 py-3.5 text-base outline-none transition-all duration-200 placeholder:text-stone-400 focus:border-[#ff9130] focus:ring-4 focus:ring-[#ff9130]/20 ${
+    darkMode
+      ? "border-[#3a3a3a] bg-[#242424] text-white"
+      : "border-stone-200 bg-stone-50 text-stone-800 focus:bg-white"
+  }`;
+
   return (
     <>
       {userLoggedIn && <Navigate to={"/"} replace={true} />}
-      <main   className={`flex flex-col justify-center items-center min-h-screen ${
-          darkMode ? "bg-[#121212] text-white" : "bg-gray-100 text-gray-700"
-        } px-4 sm:px-0`}>
-        <div   className={` shadow-lg border rounded-lg p-4 w-full max-w-[550px] mx-auto my-8 ${
-            darkMode ? "bg-[#1a1a1a] border-[#333]" : "border-gray-300 bg-white"
+      <main   className={`flex min-h-screen items-center justify-center px-4 py-8 ${
+          darkMode ? "bg-[#121212] text-white" : "bg-[#fafaf9] text-stone-700"
+        }`}>
+        <div   className={`mx-auto grid w-full max-w-[1000px] overflow-hidden rounded-xl shadow-sm ring-1 md:grid-cols-2 ${
+            darkMode ? "bg-[#1a1a1a] ring-white/10" : "bg-white ring-black/5"
           }`}>
-          <div className="w-full max-w-[550px] p-8">
+          <div className="relative hidden flex-col justify-between overflow-hidden bg-[#FF7518] p-10 text-stone-950 md:flex">
+            <div className="absolute -right-16 -top-16 h-64 w-64 rounded-full bg-white/10 blur-2xl" />
+            <div className="absolute -bottom-20 -left-10 h-64 w-64 rounded-full bg-black/10 blur-2xl" />
+            <div className="relative">
+              <h2 className="text-3xl font-semibold leading-tight tracking-tight">
+                Bizə qoşulun!
+              </h2>
+              <p className="mt-3 text-white/90">
+                Hesab yaradın, sevimli məhsullarınızı saxlayın və sifarişlərinizi asanlıqla izləyin.
+              </p>
+            </div>
+            <img
+              src="/login-register.svg"
+              alt=""
+              className="relative mx-auto mt-8 w-full max-w-[320px] drop-shadow-2xl"
+            />
+          </div>
+
+          <div className="w-full p-6 sm:p-10">
+            <Link to="/">
+              <img
+                src={darkMode ? "/download.svg" : "/herseyburada.svg"}
+                alt="Hərşeyburada Logo"
+                className="mx-auto mb-6 h-9 w-auto md:mx-0"
+              />
+            </Link>
             <h1
-              className={`${darkMode&&"text-white"} text-3xl lg:text-4xl font-semibold mb-4 text-gray-800 text-center`}
-              style={{ fontFamily: "'Inter', sans-serif" }}
+              className={`mb-1 text-center text-3xl font-semibold tracking-tight md:text-left ${darkMode ? "text-white" : "text-stone-900"}`}
             >
               Hesab yaradın
             </h1>
-            <h3 className={`text-md lg:text-lg mb-5 text-gray-600 ${darkMode&&"text-[#fff]"} text-center`}>
+            <h3 className="mb-8 text-center text-sm text-stone-500 md:text-left">
               Məlumatlarınızı aşağıda qeyd edin
             </h3>
             <form
               onSubmit={handleRegisterSubmit(onSubmit)}
-              className="flex flex-col space-y-6"
+              className="flex flex-col space-y-4"
               method="post"
             >
             
@@ -80,14 +110,10 @@ const SignupForm = () => {
                 <input
                   type="text"
                   {...registerUser("name", { required: "Ad tələb olunur" })}
-                  className={`form-input border focus:ring focus:ring-[#ff9130]/50 outline-none w-full py-3 px-4 rounded-md text-lg ${
-                    darkMode
-                      ? "bg-[#333] border-[#444] text-white focus:border-[#ff9130]"
-                      : "bg-white border-gray-300 text-gray-700 focus:border-[#ff9130]"
-                  }`}
+                  className={inputClass}
                   placeholder="Ad"
                 />
-                <p className="text-red-500 text-sm">
+                <p className="mt-1 text-sm text-red-500">
                   {registerErrors.name?.message}
                 </p>
               </div>
@@ -99,14 +125,10 @@ const SignupForm = () => {
                   {...registerUser("surname", {
                     required: "Soyad tələb olunur",
                   })}
-                className={`form-input border focus:ring focus:ring-[#ff9130]/50 outline-none w-full py-3 px-4 rounded-md text-lg ${
-                  darkMode
-                    ? "bg-[#333] border-[#444] text-white focus:border-[#ff9130]"
-                    : "bg-white border-gray-300 text-gray-700 focus:border-[#ff9130]"
-                }`}
+                className={inputClass}
                   placeholder="Soyad"
                 />
-                <p className="text-red-500 text-sm">
+                <p className="mt-1 text-sm text-red-500">
                   {registerErrors.surname?.message}
                 </p>
               </div>
@@ -122,14 +144,10 @@ const SignupForm = () => {
                       message: "Yanlış email formatı",
                     },
                   })}
-                className={`form-input border focus:ring focus:ring-[#ff9130]/50 outline-none w-full py-3 px-4 rounded-md text-lg ${
-                  darkMode
-                    ? "bg-[#333] border-[#444] text-white focus:border-[#ff9130]"
-                    : "bg-white border-gray-300 text-gray-700 focus:border-[#ff9130]"
-                }`}
+                className={inputClass}
                   placeholder="Email"
                 />
-                <p className="text-red-500 text-sm">
+                <p className="mt-1 text-sm text-red-500">
                   {registerErrors.email?.message}
                 </p>
               </div>
@@ -146,14 +164,10 @@ const SignupForm = () => {
                         "Telefon nömrəsi ən azı 10 rəqəmdən ibarət olmalıdır",
                     },
                   })}
-                className={`form-input border focus:ring focus:ring-[#ff9130]/50 outline-none w-full py-3 px-4 rounded-md text-lg ${
-                  darkMode
-                    ? "bg-[#333] border-[#444] text-white focus:border-[#ff9130]"
-                    : "bg-white border-gray-300 text-gray-700 focus:border-[#ff9130]"
-                }`}
+                className={inputClass}
                   placeholder="Telefon nömrəsi"
                 />
-                <p className="text-red-500 text-sm">
+                <p className="mt-1 text-sm text-red-500">
                   {registerErrors.number?.message}
                 </p>
               </div>
@@ -169,27 +183,23 @@ const SignupForm = () => {
                       message: "Parol ən azı 6 simvoldan ibarət olmalıdır",
                     },
                   })}
-                className={`form-input border focus:ring focus:ring-[#ff9130]/50 outline-none w-full py-3 px-4 rounded-md text-lg ${
-                  darkMode
-                    ? "bg-[#333] border-[#444] text-white focus:border-[#ff9130]"
-                    : "bg-white border-gray-300 text-gray-700 focus:border-[#ff9130]"
-                }`}
+                className={inputClass}
                   placeholder="Parol"
                 />
                 {showPassword ? (
                   <FaRegEye
-                    className="absolute top-3 right-4 text-gray-500 cursor-pointer"
+                    className="absolute right-4 top-[15px] cursor-pointer text-gray-500 transition-colors hover:text-[#ff9130]"
                     size={24}
                     onClick={() => setShowPassword(!showPassword)}
                   />
                 ) : (
                   <FaRegEyeSlash
-                    className="absolute top-3 right-4 text-gray-500 cursor-pointer"
+                    className="absolute right-4 top-[15px] cursor-pointer text-gray-500 transition-colors hover:text-[#ff9130]"
                     size={24}
                     onClick={() => setShowPassword(!showPassword)}
                   />
                 )}
-                <p className="text-red-500 text-sm">
+                <p className="mt-1 text-sm text-red-500">
                   {registerErrors.password?.message}
                 </p>
               </div>
@@ -204,34 +214,30 @@ const SignupForm = () => {
         value === watchRegister("password") ||
         "Parollar uyğun gəlmir",
     })}
-    className={`form-input border focus:ring focus:ring-[#ff9130]/50 outline-none w-full py-3 px-4 rounded-md text-lg placeholder:text-sm sm:placeholder:text-base md:placeholder:text-lg ${
-      darkMode
-        ? "bg-[#333] border-[#444] text-white focus:border-[#ff9130]"
-        : "bg-white border-gray-300 text-gray-700 focus:border-[#ff9130]"
-    }`}
+    className={inputClass}
     placeholder="Şifrəni yenidən daxil edin"
   />
   {showRePassword ? (
     <FaRegEye
-      className="absolute top-3 right-4 text-gray-500 cursor-pointer"
+      className="absolute right-4 top-[15px] cursor-pointer text-gray-500 transition-colors hover:text-[#ff9130]"
       size={24}
       onClick={() => setShowRePassword(!showRePassword)}
     />
   ) : (
     <FaRegEyeSlash
-      className="absolute top-3 right-4 text-gray-500 cursor-pointer"
+      className="absolute right-4 top-[15px] cursor-pointer text-gray-500 transition-colors hover:text-[#ff9130]"
       size={24}
       onClick={() => setShowRePassword(!showRePassword)}
     />
   )}
-  <p className="text-red-500 text-sm">
+  <p className="mt-1 text-sm text-red-500">
     {registerErrors.rePassword?.message}
   </p>
 </div>
 
 
               <button
-                className="bg-[#ff9130] hover:bg-[#e08430] text-white py-3 rounded-md transition-colors"
+                className="btn-brand mt-2 w-full disabled:cursor-not-allowed disabled:opacity-60"
                 type="submit"
                 disabled={isRegistering}
               >
@@ -239,11 +245,11 @@ const SignupForm = () => {
               </button>
 
  
-              <p className="text-center text-gray-600">
+              <p className={`pt-2 text-center text-sm ${darkMode ? "text-gray-400" : "text-stone-600"}`}>
                 Artıq hesabın var?
                 <Link
                   to="/login"
-                  className="ml-2 text-[#ff9130] hover:text-[#e08430] underline"
+                  className="ml-2 font-semibold text-[#ff9130] transition-colors hover:text-[#e8670f] hover:underline"
                 >
                   Daxil ol
               </Link>

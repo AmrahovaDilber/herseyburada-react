@@ -15,30 +15,38 @@ const FilterByColor = () => {
   const { handleColorChange, selectedColors } = useContextApp();
 
   return (
-    <div className="">
-      <h2 className="font-bold text-gray-700 dark:text-[#fff] mb-3 text-lg border-b pb-2">
+    <div>
+      <h2 className="mb-4 text-xs font-medium uppercase tracking-[0.15em] text-stone-900 dark:text-white">
         Rəng
       </h2>
-      <ul className=" max-h-44 overflow-y-auto custom-scrollbar">
-        {colors.map(({ bgColorClass, name }) => (
-          <li
-            key={name}
-            className="flex items-center p-2 rounded-lg transition-colors duration-200 hover:bg-gray-100 dark:hover:bg-transparent"
-          >
-            <label className="flex items-center cursor-pointer ">
-              <input
-                type="checkbox"
-                className="mr-2 h-4 w-4 border  border-gray-300 rounded cursor-pointer"
-                checked={selectedColors.includes(name)}
-                onChange={() => handleColorChange(name)}
-              />
-              <span
-                className={`inline-block w-5 h-5 rounded-full mr-3 border ${bgColorClass}`}
-              />
-              <span className="text-gray-600 dark:text-[#fff]">{name}</span>
-            </label>
-          </li>
-        ))}
+      <ul className="flex flex-wrap gap-2">
+        {colors.map(({ bgColorClass, name }) => {
+          const isSelected = selectedColors.includes(name);
+          return (
+            <li key={name}>
+              <label
+                className={`flex cursor-pointer items-center gap-2 border py-1.5 pl-2 pr-3 text-sm transition-colors duration-200 ${
+                  isSelected
+                    ? "border-stone-900 bg-stone-900 text-white dark:border-white dark:bg-white dark:text-stone-900"
+                    : "border-stone-200 text-stone-700 hover:border-stone-900 dark:border-stone-700 dark:text-stone-300 dark:hover:border-white"
+                }`}
+              >
+                <input
+                  type="checkbox"
+                  className="sr-only"
+                  checked={isSelected}
+                  onChange={() => handleColorChange(name)}
+                />
+                <span
+                  className={`inline-block h-4 w-4 rounded-full border border-stone-300 ${bgColorClass} ${
+                    name === "Ağ" ? "bg-white" : ""
+                  }`}
+                />
+                {name}
+              </label>
+            </li>
+          );
+        })}
       </ul>
     </div>
   );

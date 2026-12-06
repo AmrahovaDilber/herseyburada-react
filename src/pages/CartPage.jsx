@@ -46,25 +46,37 @@ export default function CartPage() {
   };
 
   return (
-    <main className="mx-auto pt-10 font-poppins max-w-7xl">
-      {/* Breadcrumb */}
-      <div className="mb-10 text-gray-500">
+    <main className="mx-auto max-w-7xl pt-8">
+      <nav
+        aria-label="Naviqasiya yolu"
+        className="mb-6 flex items-center text-sm text-stone-600 dark:text-stone-400"
+      >
         <Link
           to="/"
-          className="hover:text-black  dark:text-[#fff] transition-colors duration-200"
+          className="underline-offset-4 transition-colors duration-200 hover:text-stone-950 hover:underline dark:hover:text-white"
         >
           Ana Səhifə
         </Link>
-        <span className="mx-3">/</span>
-        <Link
-          to="/cartpage"
-          className="hover:text-black text-black dark:text-[#fff]  transition-colors duration-200"
+        <span className="mx-3" aria-hidden="true">
+          /
+        </span>
+        <span
+          aria-current="page"
+          className="text-stone-900 dark:text-white"
         >
           Səbət
-        </Link>
+        </span>
+      </nav>
+
+      <div className="mb-10 flex items-baseline gap-3">
+        <h1 className="text-3xl font-light tracking-tight text-stone-900 md:text-4xl dark:text-white">
+          Səbətim
+        </h1>
+        <span className="text-sm text-stone-600 dark:text-stone-400">
+          ({cartProducts.length})
+        </span>
       </div>
 
-      {/* Cart Details */}
       <div className="mb-20">
         <CartList
           total={total}
@@ -74,19 +86,18 @@ export default function CartPage() {
           updateProductQuantity={updateProductQuantity}
         />
 
-        {/* Actions */}
-        <div className="mt-6 flex flex-col sm:flex-row justify-between gap-5 sm:gap-0">
+        <div className="mt-8 flex flex-col justify-between gap-4 border-t border-stone-200 pt-6 sm:flex-row sm:items-center dark:border-stone-800">
           <Link
             to="/"
-            className="border border-black/50 dark:bg-[#202020] text-center rounded-md w-full sm:w-1/5 py-4 font-medium hover:bg-gray-100 transition-colors duration-200"
+            className="text-sm font-medium text-stone-900 underline underline-offset-4 transition-colors duration-200 hover:text-[#C2530A] dark:text-white dark:hover:text-[#FF9130]"
           >
-            Alışverişə Qayıt
+            ← Alışverişə qayıt
           </Link>
           <button
             onClick={handleUpdateCart}
-            className="border border-black/50 dark:bg-[#202020] rounded-md w-full sm:w-1/5 py-4 font-medium hover:bg-gray-100 transition-colors duration-200"
+            className="w-fit text-sm font-medium text-red-700 underline underline-offset-4 transition-colors duration-200 hover:text-red-900 dark:text-red-400 dark:hover:text-red-300"
           >
-            Səbəti Sıfırla
+            Səbəti sıfırla
           </button>
         </div>
       </div>

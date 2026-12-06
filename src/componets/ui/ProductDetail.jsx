@@ -13,61 +13,70 @@ export default function ProductDetail() {
 
   return (
     <div className="flex flex-col dark:text-[#fff]">
-      <div className="flex flex-col lg:flex-row gap-[50px]  my-12 max-w-7xl  sm:px-6 lg:px-0">
-        <div className="w-full lg:w-[40%] rounded-lg overflow-hidden ">
-          <figure className="h-[300px] sm:h-[400px] lg:h-[500px] flex items-center justify-center">
-            <img
-              src={findProduct.image_url}
-              alt={findProduct.product_name}
-              className="w-full h-full rounded-lg object-cover hover:scale-105 transition-transform duration-300 ease-in-out"
-            />
-          </figure>
+      <div className="my-8 flex w-full max-w-7xl flex-col gap-8 lg:my-14 lg:flex-row lg:gap-16">
+        <div className="w-full lg:w-1/2">
+          <div className="relative overflow-hidden rounded-2xl bg-stone-100 dark:bg-[#1c1c1c] lg:sticky lg:top-36">
+            {findProduct.discount > 0 && (
+              <span className="absolute left-4 top-4 z-10 rounded-full bg-white px-3 py-1.5 text-xs font-medium leading-none text-[#C2530A]">
+                -{findProduct.discount.toFixed(0)}%
+              </span>
+            )}
+            <figure className="group flex aspect-[4/5] w-full items-center justify-center overflow-hidden">
+              <img
+                src={findProduct.image_url}
+                alt={findProduct.product_name}
+                className="h-full w-full object-cover transition-transform duration-500 ease-in-out group-hover:scale-[1.03]"
+              />
+            </figure>
+          </div>
         </div>
 
-        <div className="w-full lg:w-[60%] space-y-6 ">
+        <div className="w-full space-y-8 lg:w-1/2 lg:pt-4">
           <ProductInfo findProduct={findProduct} />
 
-          <div className="space-y-1 sm:space-y-4 border-b pb-6">
-            <div className="flex items-center gap-4">
-              <div className="text-sm md:text-base font-medium text-gray-500 dark:text-[#fff] line-through">
-                ${findProduct.original_price}
-              </div>
-              <span className="text-sm md:text-base font-semibold text-red-600 bg-red-100 px-3 py-1 rounded-md">
-                -{findProduct.discount ? findProduct.discount.toFixed(0) : 0}%
-              </span>
-            </div>
-            <div className="text-xl font-bold text-gray-800 dark:text-[#fff]">
+          <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b border-stone-200 pb-6 dark:border-stone-700">
+            <div className="text-3xl font-medium tracking-tight text-stone-900 dark:text-white md:text-4xl">
               $
               {(
                 findProduct.original_price -
                 (findProduct.original_price * findProduct.discount) / 100
               ).toFixed(2)}
             </div>
+            {findProduct.discount > 0 && (
+              <>
+                <div className="text-base text-stone-500 line-through dark:text-stone-400 md:text-lg">
+                  ${findProduct.original_price}
+                </div>
+                <span className="text-sm font-medium text-[#C2530A] dark:text-[#FF7518]">
+                  -{findProduct.discount.toFixed(0)}%
+                </span>
+              </>
+            )}
           </div>
 
           <ProductOptions findProduct={findProduct} />
 
-          <div className="flex flex-col sm:flex-row gap-5 justify-between my-6">
+          <div className="flex flex-col gap-3">
             {isInCart(findProduct.product_id) ? (
               <button
                 onClick={() => removeFromCart(findProduct.product_id)}
-                className="bg-orange-500 w-full sm:w-[48%] flex items-center justify-center gap-2 text-white px-5 py-3 rounded-lg shadow-md hover:bg-orange-600 transition duration-300"
+                className="btn-brand h-14 w-full"
               >
                 Səbətdən Sil
               </button>
             ) : (
               <button
                 onClick={() => addToCart(findProduct.product_id)}
-                className="bg-orange-500 w-full sm:w-[48%] flex items-center justify-center gap-2 text-white px-5 py-3 rounded-lg shadow-md hover:bg-orange-600 transition duration-300"
+                className="btn-brand h-14 w-full"
               >
                 Səbətə Əlavə et
               </button>
             )}
             <button
               onClick={() => addToFavorites(findProduct.product_id)}
-              className="bg-gray-200 w-full sm:w-[48%] flex items-center justify-center gap-2 text-gray-700 px-5 py-3 rounded-lg shadow-md hover:bg-gray-300 transition duration-300"
+              className="flex h-14 w-full items-center justify-center gap-2 border border-stone-900 bg-transparent px-5 text-xs font-medium uppercase tracking-[0.2em] text-stone-900 transition-colors duration-200 hover:bg-stone-900 hover:text-white dark:border-white dark:text-white dark:hover:bg-white dark:hover:text-stone-900"
             >
-              <FaRegHeart className="text-[22px]" />
+              <FaRegHeart className="text-[16px]" aria-hidden="true" />
               Sevimlilərə Əlavə Et
             </button>
           </div>

@@ -44,33 +44,33 @@ export default function NavLinks() {
   return (
     <nav className="flex space-x-6">
   <Link
-  to="/cartpage"
+  to="/cartpage" aria-label="Səbət"
   className="group flex items-center gap-1 text-[#1a1a1a] dark:text-white transition-colors duration-300 ease-in-out hover:text-[#ff9130]"
 >
   <div className="relative">
     <IoCartOutline className="text-[22px] transition-transform duration-300 transform group-hover:scale-110 group-hover:text-[#ff9130] ease-in-out" />
     {cartLength > 0 && (
-      <span className="absolute -top-2 -right-2 flex h-4 w-4 items-center justify-center rounded-full bg-red-500 text-white text-xs">
+      <span className="absolute -top-2 -right-2 flex h-4 w-4 items-center justify-center rounded-full bg-[#FF7518] text-stone-950 text-[10px] font-semibold shadow-sm">
         {cartLength}
       </span>
     )}
   </div>
-  <span className="transition-colors duration-300 group-hover:text-[#ff9130]">Səbət</span>
+  <span className="transition-colors duration-300 group-hover:text-[#ff9130] hidden xl:inline">Səbət</span>
 </Link>
 
 <Link
-  to="/wishlist"
+  to="/wishlist" aria-label="Sevimlilər"
   className="group flex items-center gap-1 text-[#1a1a1a] dark:text-white transition-colors duration-200 ease-in-out hover:text-[#ff9130]"
 >
   <div className="relative">
     <IoMdHeartEmpty className="text-[22px] transition-transform duration-100 transform group-hover:scale-110 group-hover:text-[#ff9130] ease-in-out" />
     {favoritesLength > 0 && (
-      <span className="absolute -top-2 -right-2 flex h-4 w-4 items-center justify-center rounded-full bg-gradient-to-r from-red-500 to-red-600 text-white text-xs font-bold shadow-md transform group-hover:scale-105 transition-transform duration-100 ease-in-out">
+      <span className="absolute -top-2 -right-2 flex h-4 w-4 items-center justify-center rounded-full bg-[#FF7518] text-stone-950 text-[10px] font-semibold shadow-sm transform group-hover:scale-105 transition-transform duration-100 ease-in-out">
         {favoritesLength}
       </span>
     )}
   </div>
-  <span className="transition-colors duration-100 group-hover:text-[#ff9130]">Sevimlilər</span>
+  <span className="transition-colors duration-100 group-hover:text-[#ff9130] hidden xl:inline">Sevimlilər</span>
 </Link>
 
 
@@ -93,18 +93,18 @@ export default function NavLinks() {
           className="text-gray-500 "
           onClick={handleAccountClick}
         >
-          <div className="flex items-center gap-1 w-[35px] h-[35px] rounded-full bg-gray-200  transition-transform duration-300 ease-in-out  justify-center text-[#1a1a1a]">
+          <div className="flex items-center gap-1 w-[35px] h-[35px] rounded-full bg-stone-100 ring-1 ring-stone-200 transition-all duration-300 ease-in-out justify-center text-[#1a1a1a] hover:bg-[#FF7518] hover:text-stone-950 hover:ring-[#FF7518]">
             <IoPersonOutline className="rounded-full  text-[24px]" />
           </div>
         </button>
         {isDropdownOpen && userLoggedIn && (
           <div
             id="dropdown"
-            className="absolute flex-col justify-start right-0 top-3 w-[200px] bg-white shadow-lg rounded-lg mt-2 py-2"
+            className="absolute right-0 top-full z-50 mt-3 w-[220px] overflow-hidden rounded-xl border border-stone-100 bg-white py-2 shadow-sm ring-1 ring-black/5 dark:border-stone-700 dark:bg-[#202020] dark:ring-white/10"
           >
             <Link
               to={"/contact"}
-              className="flex justify-between items-center px-4 py-2 text-sm hover:bg-gray-100 hover:text-[#ff7518] dark:text-[#1a1a1a]"
+              className="flex items-center justify-between px-4 py-2.5 text-sm font-medium text-stone-700 transition-colors hover:bg-orange-50 hover:text-[#ff7518] dark:text-stone-200 dark:hover:bg-[#2a2a2a]"
             >
               <img
                 src="/Icon-service.svg"
@@ -116,7 +116,7 @@ export default function NavLinks() {
 
             <Link
               to={"/login"}
-              className="flex justify-between items-center px-4 py-2 text-sm hover:bg-gray-100 hover:text-[#ff7518]  dark:text-[#1a1a1a]"
+              className="flex items-center justify-between px-4 py-2.5 text-sm font-medium text-stone-700 transition-colors hover:bg-orange-50 hover:text-[#ff7518] dark:text-stone-200 dark:hover:bg-[#2a2a2a]"
             >
               <img
                 src="/Icon-logout.svg"

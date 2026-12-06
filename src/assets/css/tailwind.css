@@ -2,8 +2,67 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply font-sans antialiased;
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid #c2530a;
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  .dark :focus-visible {
+    outline-color: #ff9130;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+  ::selection {
+    background: #ff7518;
+    color: #fff;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #d6d3d1;
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #ff7518;
+    background-clip: content-box;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+}
+
+@layer components {
+  .btn-brand {
+    @apply inline-flex items-center justify-center gap-2 bg-[#FF7518] px-8 py-3.5 text-xs font-medium uppercase tracking-[0.2em] text-stone-950 transition-colors duration-200 hover:bg-[#e8670f] disabled:opacity-50;
+  }
+  .arrow-btn {
+    @apply flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-stone-200 bg-white text-stone-800 transition-colors duration-200 hover:border-[#FF7518] hover:bg-[#FF7518] hover:text-stone-950 md:h-12 md:w-12 dark:border-stone-700 dark:bg-[#202020] dark:text-white dark:hover:bg-[#FF7518] dark:hover:text-stone-950;
+  }
+}
+
 .custom-arrow {
-    @apply absolute top-1/2 transform -translate-y-1/2 w-4 h-4 bg-white  rounded-full shadow-md flex items-center justify-center hover:bg-gray-100 text-gray-700 transition-all;
+    @apply absolute top-1/2 transform -translate-y-1/2 w-4 h-4 bg-white  rounded-full shadow-sm flex items-center justify-center hover:bg-gray-100 text-gray-700 transition-all;
   }
   
   .custom-arrow-left {

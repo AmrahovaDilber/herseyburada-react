@@ -10,17 +10,17 @@ export default function ProductReviewItem({ review }) {
   };
 
   return (
-    <div className="bg-gray-50 dark:bg-[#1E1E1E] p-6 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 transition duration-300 hover:shadow-lg">
-      <div className="flex flex-col sm:flex-row sm:justify-between items-start sm:items-center mb-4">
-        <div className="flex items-center gap-4 mb-4 sm:mb-0">
-          <div className="w-12 h-12 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center text-blue-600 dark:text-blue-300 font-bold text-lg">
+    <div className="border-b border-stone-200 py-6 dark:border-stone-700">
+      <div className="flex items-start justify-between gap-3 mb-4">
+        <div className="flex items-center gap-3">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#FF7518] text-base font-medium text-stone-950">
             {review.userName ? review.userName[0].toUpperCase() : "U"}
           </div>
           <div>
-            <p className="text-sm font-semibold text-gray-800 dark:text-gray-200">
+            <p className="text-sm font-medium text-stone-900 dark:text-gray-200">
               {review.userName || "Anonymous"}
             </p>
-            <p className="text-xs text-gray-500 dark:text-gray-400">
+            <p className="text-xs text-stone-600 dark:text-gray-400">
               {review.date
                 ? new Date(review.date).toLocaleDateString()
                 : generateRandomDate()}
@@ -28,20 +28,24 @@ export default function ProductReviewItem({ review }) {
           </div>
         </div>
 
-        <div className="flex items-center gap-1">
+        <div
+          className="flex items-center gap-0.5"
+          role="img"
+          aria-label={`Reytinq: 5 ulduzdan ${review.rating}`}
+        >
           {[...Array(5)].map((_, i) => (
             <FaStar
               key={i}
-              className={`w-5 h-5 ${
-                i < review.rating ? "text-yellow-400" : "text-gray-300 dark:text-gray-500"
+              className={`w-4 h-4 ${
+                i < review.rating ? "text-amber-400" : "text-stone-300 dark:text-gray-600"
               }`}
             />
           ))}
         </div>
       </div>
 
-      <div className="text-gray-700 dark:text-gray-300 leading-relaxed">
-        <p className="text-base italic">{review.comment}</p>
+      <div className="font-light leading-relaxed text-stone-700 dark:text-gray-300">
+        <p className="text-sm sm:text-base">{review.comment}</p>
       </div>
     </div>
   );

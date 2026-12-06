@@ -3,11 +3,11 @@ import ProductsSidebar from "./ProductsSidebar";
 
 function Filter() {
   return (
-    <div className="flex h-[100vh]">
+    <div className="flex min-h-[100vh] items-start gap-6 py-10 md:gap-12">
       {/* Sidebar */}
       <ProductsSidebar></ProductsSidebar>
 
-      <div className="flex-1 ml-8">
+      <div className="min-w-0 flex-1 pb-24 lg:pb-8">
         <Products></Products>
       </div>
     </div>
@@ -17,7 +17,7 @@ function Filter() {
 export default Filter;
 
 {
-  /* <div className="flex justify-between items-center mb-8 border border-gray-300 shadow-lg p-4 rounded-lg bg-white">
+  /* <div className="flex justify-between items-center mb-8 border border-gray-300 shadow-sm p-4 rounded-lg bg-white">
           <div className="text-gray-600 flex items-center">
             <img src="/grid.svg" alt="Grid Icon" className="mr-2" />
             <span className="font-medium">
@@ -47,7 +47,7 @@ export default Filter;
             </button>
             <ul
               id="dropdownMenu"
-              className="hidden absolute right-0 mt-2 w-48 bg-white border border-gray-300 rounded-md shadow-lg z-10"
+              className="hidden absolute right-0 mt-2 w-48 bg-white border border-gray-300 rounded-md shadow-sm z-10"
             >
               <li className="px-4 py-2 hover:bg-gray-100 cursor-pointer">
                 Ən ucuz

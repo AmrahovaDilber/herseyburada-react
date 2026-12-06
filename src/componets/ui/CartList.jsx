@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 import CartItem from "./CartItem";
 import CartTotal from "./CartTotal";
 import { useContextApp } from "../../context/AppContext";
@@ -66,36 +67,54 @@ export default function CartList() {
   };
 
   return (
-    <div className="space-y-6">
-      <div className="grid grid-cols-[2fr_1fr_1fr_1fr_1fr] gap-2 sm:gap-4 items-center h-12 sm:h-16 font-semibold border border-gray-100 shadow-sm px-2 sm:px-4 py-1 sm:py-2 text-sm sm:text-base">
-        <div className="truncate text-sm sm:text-lg font-semibold text-gray-800 sm:text-gray-900 dark:text-[#fff]">Məhsul</div>
-        <div className="truncate text-sm sm:text-lg font-semibold text-gray-800 sm:text-gray-900 dark:text-[#fff]">Qiymət</div>
-        <div className="truncate text-sm sm:text-lg font-semibold text-gray-800 sm:text-gray-900 dark:text-[#fff]">Kəmiyyət</div>
-        <div className="truncate text-center text-sm sm:text-lg font-semibold text-gray-800 sm:text-gray-900 dark:text-[#fff]">Cəmi</div>
-        <div className="truncate text-center text-sm sm:text-lg font-semibold text-gray-800 sm:text-gray-900 dark:text-[#fff]">Sil</div>
+    <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[1fr_380px] lg:gap-14">
+      <div>
+        <div className="hidden grid-cols-[2fr_1fr_1fr_1fr_1fr] items-center gap-4 border-b border-stone-300 pb-3 text-xs font-medium uppercase tracking-[0.15em] text-stone-600 sm:grid dark:border-stone-700 dark:text-stone-400">
+          <div className="truncate">Məhsul</div>
+          <div className="truncate">Qiymət</div>
+          <div className="truncate">Kəmiyyət</div>
+          <div className="truncate text-center">Cəmi</div>
+          <div className="truncate text-center">Sil</div>
+        </div>
+
+        <div>
+          {cartProducts.length > 0 &&
+            cartProducts.map((product) => (
+              <CartItem
+                key={product.product_id}
+                product={product}
+                count={productCounts[product.product_id] || 1}
+                setCount={(newCount) => updateProductCount(product.product_id, newCount)}
+                subtotal={calculateSubtotal(product)}
+              />
+            ))}
+          {cartProducts.length === 0 && (
+            <div className="flex flex-col items-center justify-center gap-4 border border-stone-200 px-4 py-20 text-center dark:border-stone-800">
+              <i
+                className="fas fa-shopping-cart text-3xl text-stone-300 dark:text-stone-600"
+                aria-hidden="true"
+              ></i>
+              <p className="text-xl font-light text-stone-900 dark:text-white">
+                Səbətiniz boşdur
+              </p>
+              <p className="max-w-xs text-sm text-stone-600 dark:text-stone-400">
+                Hələ heç bir məhsul əlavə etməmisiniz. Məhsullara baxıb
+                bəyəndiyinizi səbətə əlavə edin.
+              </p>
+              <Link
+                to="/"
+                className="btn-brand mt-2 !rounded-none text-xs uppercase tracking-[0.2em]"
+              >
+                Alışverişə başla
+              </Link>
+            </div>
+          )}
+        </div>
       </div>
 
-      <div className="space-y-4 h-[450px] overflow-y-auto">
-        {cartProducts.length > 0 &&
-          cartProducts.map((product) => (
-            <CartItem
-              key={product.product_id}
-              product={product}
-              count={productCounts[product.product_id] || 1}
-              setCount={(newCount) => updateProductCount(product.product_id, newCount)}
-              subtotal={calculateSubtotal(product)}
-            />
-          ))}
-        {cartProducts.length === 0 && (
-          <div className="flex justify-center items-center h-80 rounded-lg">
-            <p className="text-gray-600 text-lg font-semibold dark:text-[#fff]">Səbətiniz Boşdur</p>
-          </div>
-        )}
-      </div>
-
-      <div className="flex flex-col sm:flex-row justify-between w-full space-y-4 sm:space-y-0">
-        <Coupon handleApply={handleApplyCoupon} text={text} setText={setText} />
+      <div className="flex w-full flex-col gap-6 lg:sticky lg:top-28">
         <CartTotal subtotal={overallSubtotal} isCouponApplied={isCouponApplied} />
+        <Coupon handleApply={handleApplyCoupon} text={text} setText={setText} />
       </div>
     </div>
   );

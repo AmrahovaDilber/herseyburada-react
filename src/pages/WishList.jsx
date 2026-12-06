@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { useContextApp } from "../context/AppContext";
 import ProductItem from "../componets/ui/ProductItem";
 
@@ -14,14 +15,17 @@ export default function WishList() {
 
   return (
     <main className="min-h-screen py-10">
-      <div className="container mx-auto  md:px-0">
-        <div className="flex flex-col sm:flex-row justify-between items-center mb-8">
-          <p className="text-2xl font-semibold text-gray-800 dark:text-white">
-            Sevimlilər ({favoritesProducts.length})
-          </p>
+      <div className="container mx-auto md:px-0">
+        <div className="mb-10 flex items-baseline gap-3">
+          <h1 className="text-3xl font-light tracking-tight text-stone-900 md:text-4xl dark:text-white">
+            Sevimlilər
+          </h1>
+          <span className="text-sm text-stone-600 dark:text-stone-400">
+            ({favoritesProducts.length})
+          </span>
         </div>
 
-        <div className="grid grid-cols-2  md:grid-cols-3 lg:grid-cols-5 gap-[20px]">
+        <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 sm:gap-x-6 lg:grid-cols-4 xl:grid-cols-5">
           {favoritesProducts.map((product, index) => (
             <ProductItem
               product={product}
@@ -31,10 +35,20 @@ export default function WishList() {
           ))}
         </div>
         {favoritesProducts.length === 0 && (
-          <div className="flex justify-center items-center h-80 rounded-lg">
-            <p className="text-gray-600 dark:text-[#fff] text-lg font-semibold">
+          <div className="flex flex-col items-center justify-center gap-5 border border-stone-200 px-4 py-20 text-center dark:border-stone-800">
+            <i
+              className="fas fa-heart text-3xl text-stone-300 dark:text-stone-600"
+              aria-hidden="true"
+            ></i>
+            <p className="max-w-md text-lg font-light text-stone-800 dark:text-stone-100">
               Sevimlilər siyahınız boş görünür, amma mükəmməl seçimlər var!
             </p>
+            <Link
+              to="/"
+              className="btn-brand !rounded-none text-xs uppercase tracking-[0.2em]"
+            >
+              Alışverişə başla
+            </Link>
           </div>
         )}
       </div>

@@ -19,7 +19,7 @@ export default function CategorySection() {
         <div className="w-full lg:w-[19%]   mb-6 lg:mb-0">
           {/* Mobile versiya buttonu */}
           <button
-            className="lg:hidden w-full bg-[#FF7518] text-white py-4 px-4 rounded "
+            className="lg:hidden w-full bg-[#FF7518] text-stone-950 py-4 px-4 rounded-xl font-semibold shadow-sm"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           >
             { "Məhsul Kataloqu" }
@@ -27,7 +27,7 @@ export default function CategorySection() {
           <ul
             className={`${
               mobileMenuOpen ? "block" : "hidden"
-            } relative group lg:block bg-transparent shadow-md lg:shadow-none rounded-lg lg:rounded-none`}
+            } relative group lg:block bg-transparent shadow-sm lg:shadow-none rounded-lg lg:rounded-none`}
           >
             {data.kateqoriyalar.map((item, index) => {
               const isActive =
@@ -40,7 +40,7 @@ export default function CategorySection() {
                   onMouseLeave={() => setActiveDropdown(null)}
                 >
                   <div
-                    className={`flex items-center justify-between py-3 pr-4 hover:bg-gray-100  dark:hover:bg-[#202020] cursor-pointer
+                    className={`flex items-center justify-between py-2 pl-3 pr-3 rounded-xl hover:bg-orange-50 dark:hover:bg-[#202020] cursor-pointer transition-colors duration-200
                     }`}
                   >
                     <Link
@@ -71,7 +71,7 @@ export default function CategorySection() {
                   {/* Dropdown content */}
                   {(activeDropdown === index ||
                     (mobileMenuOpen && isActive)) && (
-                    <div className="lg:absolute lg:left-full lg:top-0 w-full lg:w-[calc(100vw)] max-w-[1050px] p-4 bg-white dark:bg-[#202020] border border-gray-300 shadow-lg z-30 h-[500px] rounded-lg">
+                    <div className="lg:absolute lg:left-full lg:top-0 w-full lg:w-[calc(100vw)] max-w-[1050px] p-6 bg-white dark:bg-[#202020] border border-gray-200 dark:border-gray-700 shadow-sm z-30 h-[500px] rounded-xl">
                       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
                         {item.subkateqoriyalar.map(
                           (subkateqoriya, subIndex) => {
@@ -84,8 +84,8 @@ export default function CategorySection() {
                                 key={subIndex}
                                 className={`px-3 py-2 text-xs lg:text-sm ${
                                   isSubActive
-                                    ? "bg-blue-100 text-[#FF7518] font-semibold"
-                                    : "text-[#333] dark:text-[#fff]  hover:bg-gray-700 hover:text-[#FF7518]"
+                                    ? "bg-orange-100 text-[#FF7518] font-semibold"
+                                    : "text-[#333] dark:text-[#fff] hover:bg-orange-50 dark:hover:bg-[#2a2a2a] hover:text-[#FF7518]"
                                 } transition-all duration-300 ease-in-out cursor-pointer rounded-md `}
                               >
                                 {subkateqoriya.subkateqoriya_adı}

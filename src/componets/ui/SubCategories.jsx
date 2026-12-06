@@ -16,13 +16,15 @@ export default function SubCategories() {
   const products = subcategory ? subcategory.mehsullar : [];
 
   return (
-    <div className="products border border-gray-200 grid grid-cols-3 gap-[30px] shadow-md rounded-lg p-4 bg-white">
+    <div className="products grid grid-cols-2 gap-x-4 gap-y-10 sm:grid-cols-3 sm:gap-x-6">
       {products.length > 0 ? (
         products.map((product,index) => (
         <ProductItem key={index} product={product}></ProductItem>
         ))
       ) : (
-        <p>Bu kateqoriya üçün məhsul yoxdur.</p>
+        <p className="col-span-full border border-stone-200 py-20 text-center text-base text-stone-600 dark:border-stone-800 dark:text-stone-300">
+          Bu kateqoriya üçün məhsul yoxdur.
+        </p>
       )}
     </div>
   );

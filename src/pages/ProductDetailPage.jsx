@@ -4,7 +4,7 @@ import TitleSubtitle from "../componets/ui/TitleSubtitle";
 
 export default function ProductDetailPage() {
   return (
-    <div className="flex flex-col w-[1200px]">
+    <div className="flex w-full flex-col pb-16">
       <ProductDetail></ProductDetail>
       <TitleSubtitle subtitle="Trenddə" />
       <ProductList />
